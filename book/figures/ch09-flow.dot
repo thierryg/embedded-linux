@@ -1,0 +1,5 @@
+digraph g { rankdir=LR; nodesep=0.25; ranksep=0.4; node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=10,fillcolor="#eef3fb"]; edge[fontname="DejaVu Sans",fontsize=9];
+ i[label=".dtsi: the chip\nheaders: constants",fillcolor="#fff4e0"]; s[label=".dts: the board",fillcolor="#fff4e0"]; o[label=".dtso: a card",fillcolor="#fff4e0"]; y[label="bindings (.yaml)",fillcolor="#fff4e0"];
+ c[label="cpp + dtc"]; c2[label="cpp + dtc -@"]; b[label=".dtb",fillcolor="#e6f5e6"]; bo[label=".dtbo",fillcolor="#e6f5e6"]; v[label="dt-validate"];
+ m[label="fdtoverlay\nor U-Boot"]; k[label="Linux\n/proc/device-tree",fillcolor="#e6f5e6"];
+ i->c; s->c; o->c2; c->b; c2->bo; b->v[dir=back,style=dashed,label="checks"]; y->v; b->m; bo->m; m->k; }

@@ -64,7 +64,7 @@ Defconfig
 :   Reduced configuration containing only the values that differ from the defaults.
 
 Device tree
-:   Description of the hardware given to the kernel by the boot loader.
+:   Description of the hardware, as data, given to the kernel by the boot loader.
 
 devtmpfs
 :   File system in which the kernel creates the device files.
@@ -81,8 +81,11 @@ DMA
 DRM/KMS
 :   Kernel interface for displays and graphics processors.
 
-DTB, DTS
-:   Device tree in binary form, in source form.
+DTB, DTBO
+:   Compiled device tree, compiled overlay. More terms in the [lexicon of the device tree](#sec-dt-lexicon).
+
+DTS, DTSI, DTSO
+:   Sources of a device tree: board, included file, overlay.
 
 ECC
 :   *Error-correcting code*, indispensable on NAND flash.

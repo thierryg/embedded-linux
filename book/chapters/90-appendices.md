@@ -60,6 +60,9 @@ Command | Purpose
 `make headers_install INSTALL_HDR_PATH=dir` | Headers for the C library
 `make M=dir modules` | External module
 `make CHECK_DTBS=y vendor/board.dtb` | Validate a device tree
+`dtc -I dtb -O dts board.dtb` | Decompile a device tree
+`dtc -I fs -O dts /proc/device-tree` | Tree of the running system
+`fdtoverlay -i base.dtb -o out.dtb x.dtbo` | Apply an overlay
 `scripts/diffconfig a b` | Compare two configurations
 
 : Kernel build commands {#tbl-card-kernel}

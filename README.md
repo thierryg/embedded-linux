@@ -37,6 +37,7 @@ The labs also run in a container that leaves the machine unchanged: see [labs/RE
 | `cache/` | archives of the sources, to build without a network (not in git, see its README) |
 | `scripts/build_pdf.py` | Markdown to PDF, in Python 3 |
 | `scripts/check_docs.py` | checks that every source is documented |
+| `scripts/check_book.py` | checks the code blocks and the web addresses of the book |
 | `scripts/update_cache.sh` | copies the downloaded archives into `cache/` |
 | `scripts/install-deps.sh` | installs the packages (`--dry-run` to look first) |
 
@@ -135,10 +136,17 @@ The labs also run in a container that leaves the machine unchanged: see [labs/RE
   - Installing
   - Kernel parameters
 - **13.** [The Device Tree](book/chapters/09-device-tree.md)
+  - Role and purpose
   - Syntax
   - The property compatible
-  - Working with it
+  - Generating the tree
+  - From the boot loader to the driver
   - Overlays
+  - Common uses
+  - In embedded products
+  - Diagnosis
+  - Lexicon
+  - Bibliography and links
 
 ### The Root File System
 

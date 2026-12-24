@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/misc/lab,blinker.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: Blinker of lab 14
+
+maintainers:
+  - Embedded Linux labs <labs@example.com>
+
+description: A GPIO line that the driver labblink toggles regularly.
+
+properties:
+  compatible:
+    const: lab,blinker
+
+  out-gpios:
+    description: The line to toggle.
+    maxItems: 1
+
+  period-ms:
+    description: Time between two changes.
+    minimum: 20
+    maximum: 10000
+    default: 1000
+
+required:
+  - compatible
+  - out-gpios
+
+additionalProperties: false
+
+examples:
+  - |
+    #include <dt-bindings/gpio/gpio.h>
+
+    blinker {
+        compatible = "lab,blinker";
+        out-gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
+        period-ms = <200>;
+    };

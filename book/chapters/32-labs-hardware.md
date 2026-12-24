@@ -40,15 +40,16 @@ The small program `ubitool.c` replaces two commands of `mtd-utils`, `ubiattach -
 
 ## Lab 14: The Device Tree {#lab-14}
 
-**Goal.** Add devices to the board without modifying the kernel; write a driver that finds its resources in the tree.
+[]{.idx key="device tree!lab"}**Goal.** Add devices to the board without modifying the kernel; write a driver that finds its resources in the tree.
 
-**You need** labs 08 and 09. **Files.** `labs/14-device-tree/`: `lab-overlay.dts`, `build-dtb.sh`, `labblink.c`. Listings in chapters [13](#sec-dt-overlays) and [28](#sec-platform-driver).
+**You need** labs 08 and 09. **Files.** `labs/14-device-tree/`: `lab-overlay.dts`, `build-dtb.sh`, `labblink.c`, and the directory `gateway/`. Listings in chapters [13](#sec-dt-overlays) and [28](#sec-platform-driver).
 
 1. Extract the tree of the machine and find in `virt.dts` the UART, the GPIO controller, and `chosen`.
 2. Write an overlay with a LED and a button. Compile and apply it. Start with `-dtb`.
 3. On the board, look for the nodes in `/proc/device-tree`, the LED in `/sys/class/leds`, and the button in `/proc/bus/input/devices`.
 4. Write the platform driver of the third node, with `devm_` functions.
 5. Remove the module and verify in `/sys/kernel/debug/gpio` that the line is free.
+6. Without a board nor QEMU, `make gateway` compiles, merges, and checks the complete example of [chapter 13](#sec-dt-syntax). Read the files, then make mistakes in them.
 
 ```
 $ make check

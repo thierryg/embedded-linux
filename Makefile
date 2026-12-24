@@ -16,6 +16,9 @@ check:
 check-docs:
 	python3 scripts/check_docs.py
 
+check-book:
+	python3 scripts/check_book.py --links
+
 deps:
 	./scripts/install-deps.sh
 
@@ -29,7 +32,8 @@ help:
 	@echo "make labs        build the virtual board, test the labs"
 	@echo "make check       test labs 01 to 05 only (fast)"
 	@echo "make check-docs  report sources without documentation"
+	@echo "make check-book  check the code blocks and the web addresses of the book"
 	@echo "make deps        install all packages (uses sudo)"
 	@echo "make clean       remove generated files (keeps the PDF)"
 
-.PHONY: all pdf toc labs check check-docs deps clean help
+.PHONY: all pdf toc labs check check-docs check-book deps clean help

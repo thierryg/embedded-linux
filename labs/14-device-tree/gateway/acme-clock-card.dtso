@@ -1,0 +1,23 @@
+/*
+ * acme-clock-card.dtso - an optional expansion card on the I2C connector.
+ *
+ * The card carries a real-time clock and the EEPROM that identifies it.
+ */
+/dts-v1/;
+/plugin/;
+
+&i2c1 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	eeprom@50 {
+		compatible = "atmel,24c32";
+		reg = <0x50>;
+		pagesize = <32>;
+	};
+
+	rtc@51 {
+		compatible = "nxp,pcf8563";
+		reg = <0x51>;
+	};
+};

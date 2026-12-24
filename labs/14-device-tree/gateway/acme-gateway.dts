@@ -1,0 +1,78 @@
+/*
+ * acme-gateway.dts - the board: what is soldered around the chip.
+ *
+ * It completes the nodes of the chip through their labels (&uart0, &i2c1).
+ */
+/dts-v1/;
+#include "acme-a100.dtsi"
+#include <dt-bindings/leds/common.h>
+
+/ {
+	compatible = "acme,gateway", "acme,a100";
+	model = "ACME Gateway";
+
+	aliases {
+		i2c1 = &i2c1;
+		serial0 = &uart0;
+	};
+
+	chosen {
+		stdout-path = "serial0:115200n8";
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		led-status {
+			color = <LED_COLOR_ID_GREEN>;
+			function = LED_FUNCTION_STATUS;
+			gpios = <&gpio0 4 GPIO_ACTIVE_LOW>;
+		};
+	};
+
+	memory@40000000 {
+		device_type = "memory";
+		reg = <0x0 0x40000000 0x0 0x20000000>; /* 512 MB */
+	};
+
+	reg_sensor: regulator-sensor {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
+		regulator-max-microvolt = <3300000>;
+		regulator-min-microvolt = <3300000>;
+		regulator-name = "sensor-3v3";
+	};
+
+	reserved-memory {
+		ranges;
+		#address-cells = <2>;
+		#size-cells = <2>;
+
+		/* The last messages of the kernel survive a restart. */
+		ramoops@5ff00000 {
+			compatible = "ramoops";
+			reg = <0x0 0x5ff00000 0x0 0x100000>;
+			console-size = <0x20000>;
+			record-size = <0x20000>;
+		};
+	};
+};
+
+&i2c1 {
+	clock-frequency = <400000>;
+
+	status = "okay";
+
+	temperature-sensor@48 {
+		compatible = "ti,tmp75";
+		reg = <0x48>;
+		interrupt-parent = <&gpio0>;
+		interrupts = <5 IRQ_TYPE_LEVEL_LOW>;
+		vs-supply = <&reg_sensor>;
+	};
+};
+
+&uart0 {
+	status = "okay";
+};

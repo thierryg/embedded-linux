@@ -111,6 +111,8 @@ The DRAM settings come from a spreadsheet or a tool of the manufacturer, and are
 
 ### 3. The device tree of Linux {#sec-bsp-dts}
 
+[]{.idx key="device tree!new board"}
+
 ```{.dts}
 /dts-v1/;
 #include "k3-am625.dtsi"                  /* the SoC: never modify it */
