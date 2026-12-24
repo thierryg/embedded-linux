@@ -1,0 +1,22 @@
+#!/bin/sh
+# first-boot - second stage of debootstrap, run by the kernel as init=/first-boot.
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+if /debootstrap/debootstrap --second-stage; then
+    echo debian-lab >/etc/hostname
+    passwd -d root                       # lab only: login without a password
+    echo '/dev/vda / ext4 errors=remount-ro 0 1' >/etc/fstab
+    # log in root automatically on the serial console
+    mkdir -p /etc/systemd/system/serial-getty@ttyAMA0.service.d
+    printf '[Service]\nExecStart=\nExecStart=-/sbin/agetty -a root --keep-baud 115200 - $TERM\n' \
+        >/etc/systemd/system/serial-getty@ttyAMA0.service.d/autologin.conf
+    echo "SECOND STAGE DONE"
+else
+    echo "SECOND STAGE FAILED"; tail -n 20 /debootstrap/debootstrap.log
+fi
+sync
+mountpoint -q /proc || mount -t proc proc /proc
+echo u >/proc/sysrq-trigger              # remount everything read-only
+echo o >/proc/sysrq-trigger              # power off without a running init
+sleep 10

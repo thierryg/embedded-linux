@@ -1,0 +1,15 @@
+# labd.service - the same service for systemd.
+[Unit]
+Description=Status daemon of the labs
+After=network.target
+
+[Service]
+ExecStart=/usr/sbin/labd /etc/labd.conf
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+User=labd
+NoNewPrivileges=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

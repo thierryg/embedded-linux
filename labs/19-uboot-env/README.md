@@ -1,0 +1,44 @@
+# Lab 19: the U-Boot environment, from the factory to Linux
+
+U-Boot keeps its environment in NOR flash, in two copies. Linux reads and changes it with
+`fw_printenv` and `fw_setenv` (libubootenv) to choose the next start. An update that does not start
+is abandoned automatically after two attempts.
+
+Explanations and questions: see "Lab 19" and the chapter on the U-Boot environment in the book.
+
+## Files
+
+| File | Content |
+|---|---|
+| `uboot.config` | options added to `qemu_arm64_defconfig`: position, size, copy, start counter |
+| `factory-env.txt` | variables written in the factory |
+| `build.sh` | compiles U-Boot, makes the environment with `mkenvimage`, and both flash images |
+| `run.sh` | starts the board (`run.sh keep`: keep the changes) |
+| `env.exp`, `test.sh` | automatic test |
+
+On the Linux side, in `../11-buildroot/external/board/emblab/`: `overlay/etc/fw_env.config`
+(where the environment is), `overlay/etc/init.d/S15flash` (driver, access rights), and a kernel
+patch for a defect of the flash simulated by QEMU 10.0.
+
+## Use
+
+```sh
+make deps       # once: installs the packages
+make            # also builds labs 11 and 18 if they are missing
+make run        # root, no password; Ctrl+A X to quit
+make check
+```
+
+Without `keep`, `reboot` keeps the changes, but leaving QEMU forgets them.
+
+## On the board
+
+```sh
+fw_printenv                                 # everything
+fw_setenv once rescue; reboot               # the rescue system, one time
+fw_setenv extra_args loglevel=4             # one more kernel parameter
+```
+
+## Expected result
+
+Eleven lines `ok`, then `lab 19: OK`.

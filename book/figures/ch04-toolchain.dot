@@ -1,0 +1,4 @@
+digraph g { rankdir=LR; nodesep=0.3; ranksep=0.45; node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=10,fillcolor="#eef3fb"]; edge[fontname="DejaVu Sans",fontsize=9];
+ c[label="hello.c",fillcolor="#f5f5f5",shape=note]; cc[label="gcc\n(preprocess, compile)"]; as[label="as\n(assemble)"]; ld[label="ld\n(link)"]; e[label="hello\n(program for the target)",fillcolor="#e6f5e6",shape=note];
+ subgraph cluster_s { label="sysroot: files of the target"; fontname="DejaVu Sans"; fontsize=10; style=rounded; color="#aa7755"; node[fillcolor="#fff4e0"]; h[label="C library and\nkernel headers"]; l[label="crt1.o, libc,\nother libraries"]; }
+ c->cc->as->ld->e; h->cc; l->ld; lg[label="libgcc"]; lg->ld; }

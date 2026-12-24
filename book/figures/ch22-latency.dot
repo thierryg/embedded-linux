@@ -1,0 +1,2 @@
+digraph g { rankdir=LR; nodesep=0.25; ranksep=0.3; node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=10,fillcolor="#eef3fb"]; edge[fontname="DejaVu Sans",fontsize=9,arrowsize=0.6];
+ e[label="Event\n(timer, GPIO)",shape=ellipse,fillcolor="#fbe3e3"]; a[label="Interrupts\ndisabled?"]; b[label="Handler\nof the interrupt"]; c[label="Preemption\ndisabled?\n(critical section)"]; d[label="Scheduler:\nchoose, switch"]; f[label="Thread runs:\ncaches, page faults"]; g[label="Reaction",shape=ellipse,fillcolor="#e6f5e6"]; e->a->b->c->d->f->g; }

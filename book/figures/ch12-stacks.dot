@@ -1,0 +1,8 @@
+digraph g { rankdir=TB; nodesep=0.3; ranksep=0.28; node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=10,fillcolor="#eef3fb",width=1.9]; edge[arrowsize=0.6];
+ app[label="Applications: open(), read(), write()",width=6,fillcolor="#f5f5f5"]; vfs[label="VFS (virtual file system) and page cache",width=6];
+ app->vfs;
+ subgraph cluster_r { label="Raw flash"; fontname="DejaVu Sans"; style=rounded; color="#aa7755";
+  jffs[label="JFFS2",fillcolor="#fff4e0"]; ubifs[label="UBIFS",fillcolor="#fff4e0"]; sq2[label="SquashFS",fillcolor="#fff4e0"]; ubi[label="UBI",fillcolor="#fff4e0"]; bl[label="ubiblock",fillcolor="#fff4e0"]; mtd[label="MTD: NOR and NAND drivers, ECC",fillcolor="#fff4e0",width=3.5]; nand[label="NOR, NAND chip",fillcolor="#e6f5e6"]; }
+ subgraph cluster_m { label="Managed flash"; fontname="DejaVu Sans"; style=rounded; color="#5577aa";
+  ext4[label="ext4, F2FS,\nSquashFS, EROFS"]; blk[label="Block layer"]; mmc[label="MMC, USB, NVMe drivers"]; ctl[label="Controller (FTL) + NAND:\neMMC, SD, SSD",fillcolor="#e6f5e6"]; }
+ vfs->jffs; vfs->ubifs; vfs->sq2; vfs->ext4; jffs->mtd; ubifs->ubi; sq2->bl->ubi->mtd->nand; ext4->blk->mmc->ctl; }

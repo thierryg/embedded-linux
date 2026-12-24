@@ -1,0 +1,13 @@
+#!/bin/sh
+# default.script - called by udhcpc with the lease in environment variables.
+case $1 in
+deconfig)
+    ip addr flush dev "$interface"
+    ;;
+bound|renew)
+    ip addr replace "$ip/$mask" dev "$interface"
+    for r in $router; do ip route replace default via "$r"; break; done
+    : >/run/resolv.conf
+    for s in $dns; do echo "nameserver $s" >>/run/resolv.conf; done
+    ;;
+esac

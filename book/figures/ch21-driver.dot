@@ -1,0 +1,4 @@
+digraph g { rankdir=LR; nodesep=0.3; ranksep=0.6; node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=10,fillcolor="#eef3fb"]; edge[fontname="DejaVu Sans",fontsize=9,arrowsize=0.6];
+ subgraph cluster_u { label="User space"; fontname="DejaVu Sans"; style=rounded; color="#55aa77"; p[label="labtest, cat, echo",fillcolor="#e6f5e6"]; m[label="insmod labdev.ko",fillcolor="#e6f5e6"]; }
+ subgraph cluster_k { label="Kernel"; fontname="DejaVu Sans"; style=rounded; color="#5577aa"; vfs[label="VFS: /dev/labdev\n(major 10, minor)"]; fops[label="struct file_operations\nread, write, poll,\nunlocked_ioctl",fillcolor="#dbe7fa"]; st[label="kfifo + mutex",fillcolor="#fff4e0"]; wq[label="wait queues:\nreaders, writers",fillcolor="#fff4e0"]; sys[label="sysfs:\nstored"]; reg[label="misc_register()"]; dt[label="devtmpfs"]; }
+ p->vfs[label="system calls"]; vfs->fops->st; fops->wq[label="sleep, wake up"]; p->sys; sys->st; m->reg->dt->vfs[style=dashed]; }

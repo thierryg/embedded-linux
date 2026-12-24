@@ -1,0 +1,24 @@
+---
+title: "Embedded Linux"
+subtitle: "From the Toolchain to the Product, with Labs Tested in QEMU"
+author:
+  - "Based on the 2010 course *Formation Linux Embarqué* by Arnaud Leclerc"
+  - "and on a 2013 workshop for beginners"
+date: "December 2026"
+lang: en-US
+documentclass: book
+classoption: [oneside]
+papersize: a4
+fontsize: 10pt
+geometry: "margin=2.4cm"
+toc-depth: 2
+numbersections: true
+secnumdepth: 2
+colorlinks: true
+linkcolor: "blue!50!black"
+urlcolor: "blue!50!black"
+citecolor: "blue!50!black"
+biblio-style: plainnat
+natbiboptions: numbers
+link-citations: true
+---

@@ -1,0 +1,3 @@
+# Menu "External options" of make menuconfig.
+source "$BR2_EXTERNAL_EMBLAB_PATH/package/labd/Config.in"
+source "$BR2_EXTERNAL_EMBLAB_PATH/package/labinfo/Config.in"

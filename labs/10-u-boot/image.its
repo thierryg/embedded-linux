@@ -1,0 +1,60 @@
+/*
+ * image.its - description of the boot image (FIT, Flattened Image Tree).
+ *
+ * One file holds the kernel, the device tree and the initramfs, each with its
+ * hash, and a configuration that ties them together. The signature covers the
+ * configuration and the hashes: the parts cannot be mixed with others.
+ * mkimage replaces the names in /incbin/ by the contents of the files.
+ */
+/dts-v1/;
+
+/ {
+	description = "Embedded Linux labs";
+	#address-cells = <1>;
+
+	images {
+		kernel {
+			description = "Linux";
+			data = /incbin/("Image.gz");
+			type = "kernel";
+			arch = "arm64";
+			os = "linux";
+			compression = "gzip";
+			load = <0x40200000>;
+			entry = <0x40200000>;
+			hash-1 { algo = "sha256"; };
+		};
+		fdt {
+			description = "QEMU virt device tree";
+			data = /incbin/("virt.dtb");
+			type = "flat_dt";
+			arch = "arm64";
+			compression = "none";
+			hash-1 { algo = "sha256"; };
+		};
+		ramdisk {
+			description = "BusyBox root file system";
+			data = /incbin/("initramfs.cpio.gz");
+			type = "ramdisk";
+			arch = "arm64";
+			os = "linux";
+			compression = "none"; /* the kernel decompresses it */
+			hash-1 { algo = "sha256"; };
+		};
+	};
+
+	configurations {
+		default = "lab";
+		lab {
+			description = "Lab board";
+			kernel = "kernel";
+			fdt = "fdt";
+			ramdisk = "ramdisk";
+			signature-1 {
+				algo = "sha256,rsa2048";
+				key-name-hint = "dev";
+				sign-images = "kernel", "fdt", "ramdisk";
+			};
+		};
+	};
+};

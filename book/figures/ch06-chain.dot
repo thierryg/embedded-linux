@@ -1,0 +1,4 @@
+digraph g { rankdir=LR; nodesep=0.2; ranksep=0.35; node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=10,fillcolor="#eef3fb"]; edge[fontname="DejaVu Sans",fontsize=9];
+ pwr[label="Power on",shape=circle,fillcolor="#fbe3e3"]; rom[label="Boot ROM\n(in the chip)"]; spl[label="SPL\n(in SRAM)\nstarts the DRAM"]; tf[label="TF-A BL31\nOP-TEE\n(secure)",fillcolor="#f3e8fb"]; ub[label="U-Boot\n(in DRAM)"]; k[label="Linux\n+ device tree"]; i[label="init\n(PID 1)",fillcolor="#e6f5e6"]; a[label="Application",fillcolor="#e6f5e6"];
+ pwr->rom->spl->ub->k->i->a; spl->tf->ub[style=dashed]; k->tf[style=dotted,label="PSCI",constraint=false];
+ ir[label="initramfs\n(optional)",fillcolor="#fff4e0"]; k->ir->i[style=dashed]; }

@@ -1,0 +1,5 @@
+cSeaBIOS (version 1.16.3-debian-1.16.3-2)
+Booting from Hard Disk...
+MBR: running at 0x0600
+VBR: started from the active partition
+qemu-system-x86_64: terminating on signal 15 from pid 17086 (timeout)

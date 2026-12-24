@@ -1,0 +1,33 @@
+#!/bin/sh
+# rcS - first script run by init (see /etc/inittab).
+
+# With an initramfs nothing is mounted yet, not even /dev.
+mountpoint -q /proc || mount -t proc proc /proc
+mountpoint -q /sys || mount -t sysfs sysfs /sys
+mountpoint -q /dev || mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /dev/shm
+mount -t devpts devpts /dev/pts
+mount -t tmpfs -o mode=1777,size=32m tmpfs /dev/shm
+mount -t tmpfs -o mode=1777,size=64m tmpfs /tmp
+mount -t tmpfs -o mode=0755,size=8m tmpfs /run
+hostname -F /etc/hostname
+
+# Create device nodes with the right permissions and handle hot plug.
+mdev -s
+[ -e /proc/sys/kernel/hotplug ] && echo /sbin/mdev >/proc/sys/kernel/hotplug
+
+ip link set lo up
+# eth0 keeps the address given by the kernel (ip=...) if there is one.
+if [ -e /sys/class/net/eth0 ] && ! ip -4 addr show eth0 | grep -q inet; then
+    ip link set eth0 up
+    udhcpc -i eth0 -q -n -t 5 -s /usr/share/udhcpc/default.script >/dev/null 2>&1
+fi
+
+echo "system ready after $(cut -d' ' -f1 /proc/uptime) s"
+
+# "labtest=script" on the kernel command line: run a test, then power off.
+script=$(sed -n 's/.*labtest=\([^ ]*\).*/\1/p' /proc/cmdline)
+if [ -n "$script" ]; then
+    cd /lab && if sh "./$script"; then echo "LABTEST PASS"; else echo "LABTEST FAIL"; fi
+    poweroff -f
+fi

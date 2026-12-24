@@ -1,0 +1,17 @@
+# factory-env.txt - variables added to the default environment in the factory.
+# build.sh turns the result into the binary format of U-Boot with mkenvimage.
+#
+# system: started by default. once: started one time, then forgotten.
+system=linux
+bootcmd=run pick; run start_${sel}
+pick=if test -n "${once}"; then setenv sel ${once}; setenv once; saveenv; else setenv sel ${system}; fi
+start_linux=setenv root root=PARTLABEL=rootfs rootwait rw; run go
+start_rescue=setenv root root=PARTLABEL=rescue rootfstype=squashfs rootwait ro; run go
+start_broken=setenv root root=PARTLABEL=missing; run go
+go=virtio scan; setenv bootargs ${console_args} ${flash_args} ${root} ${extra_args}; load virtio 0:1 ${kernel_addr_r} Image && booti ${kernel_addr_r} - ${fdtcontroladdr}
+console_args=console=ttyAMA0 panic=2
+flash_args=mtdparts=0.flash:64m(u-boot)ro,256k(env),256k(env-redund),-(spare)
+# Update in progress: upgrade_available=1. After bootlimit failures: altbootcmd.
+upgrade_available=0
+bootlimit=2
+altbootcmd=echo too many failed starts, back to the rescue system; setenv upgrade_available 0; setenv bootcount 0; setenv system rescue; saveenv; run start_rescue

@@ -1,0 +1,4 @@
+#!/bin/sh
+# rcK - run by init before the system stops.
+sync
+umount -a -r 2>/dev/null

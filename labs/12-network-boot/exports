@@ -1,0 +1,3 @@
+# /etc/exports - NFS export of a root file system; apply with "exportfs -ra".
+# no_root_squash: root on the board keeps its rights. Only for a private network.
+/data/target/rootfs  192.168.1.0/24(rw,no_root_squash,no_subtree_check,sync)

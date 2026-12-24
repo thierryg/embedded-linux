@@ -1,0 +1,4 @@
+digraph g { rankdir=LR; nodesep=0.25; ranksep=0.4; node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=10,fillcolor="#eef3fb"]; edge[fontname="DejaVu Sans",fontsize=9,arrowsize=0.6];
+ u[label="U-Boot 2026.10\nstandard boot",fillcolor="#fff4e0"]; k[label="Linux 7.3.11"]; i[label="BusyBox init\n1.38.0",fillcolor="#e6f5e6"]; a[label="labd\nHTTP, port 8080",fillcolor="#e6f5e6"]; c[label="uClibc-ng 1.0.60",fillcolor="#e6f5e6"]; u->k[label="booti"]; k->i[label="mount /,\n/sbin/init"]; i->a[label="S80labd"]; i->c[style=dashed]; a->c[style=dashed];
+ subgraph cluster_d { label="disk.img (GPT)"; fontname="DejaVu Sans"; style=rounded; color="#888888"; node[style=filled,fillcolor="#f5f5f5"]; b[label="boot (FAT):\nextlinux.conf, Image"]; r[label="rootfs (ext4)"]; s[label="rescue (SquashFS)"]; }
+ b->u[constraint=false,style=dotted]; r->k[constraint=false,style=dotted]; s->k[constraint=false,style=dotted]; }

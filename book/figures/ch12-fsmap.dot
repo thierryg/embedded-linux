@@ -1,0 +1,5 @@
+digraph g { rankdir=LR; nodesep=0.2; ranksep=0.5; node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=10,fillcolor="#eef3fb"]; edge[arrowsize=0.6];
+ s[label="Storage?",shape=diamond,fillcolor="#fff4e0"]; nor[label="raw NOR"]; nand[label="raw NAND"]; blk[label="eMMC, SD, SSD, USB\n(with controller)"]; ram[label="RAM"]; ubi[label="UBI",fillcolor="#fff4e0"];
+ s->nor; s->nand; s->blk; s->ram; nand->ubi;
+ j[label="JFFS2",fillcolor="#e6f5e6"]; u[label="UBIFS",fillcolor="#e6f5e6"]; ro[label="SquashFS, EROFS\n(read-only)",fillcolor="#e6f5e6"]; e[label="ext4, F2FS,\nBtrfs, XFS",fillcolor="#e6f5e6"]; f[label="FAT, exFAT\n(exchange, boot)",fillcolor="#e6f5e6"]; t[label="tmpfs, initramfs",fillcolor="#e6f5e6"];
+ nor->j; nor->ro[label="mtdblock",fontsize=9]; ubi->u; ubi->ro[label="ubiblock",fontsize=9]; blk->ro; blk->e; blk->f; ram->t; }

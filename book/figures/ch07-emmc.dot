@@ -1,0 +1,2 @@
+digraph g { node[shape=record,style=filled,fontname="DejaVu Sans",fontsize=10,fillcolor="#eef3fb"];
+ a[label="GPT|SPL + U-Boot\n(or boot0 / boot1)|4 MB\nenv|4.5 MB\nenv-redund|8 MB\nboot-a|boot-b|rootfs-a|rootfs-b|data|GPT\ncopy"]; }

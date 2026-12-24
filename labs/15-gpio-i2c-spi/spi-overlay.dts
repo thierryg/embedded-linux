@@ -1,0 +1,31 @@
+/*
+ * spi-overlay.dts - an SPI bus made of four GPIO lines ("bit banging").
+ *
+ * The QEMU virt machine has no SPI controller; the spi-gpio driver makes one
+ * from the PL061 lines. Nothing is connected to MISO: it reads as zero.
+ */
+/dts-v1/;
+/plugin/;
+
+&{/} {
+	spi {
+		compatible = "spi-gpio";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		sck-gpios = <&gpio0 4 0>;
+		mosi-gpios = <&gpio0 5 0>;
+		miso-gpios = <&gpio0 6 0>;
+		cs-gpios = <&gpio0 7 1>;
+		num-chipselects = <1>;
+
+		/*
+		 * spidev refuses the compatible string "spidev": the tree must
+		 * name the real component. This DAC is in the driver's list.
+		 */
+		dac@0 {
+			compatible = "rohm,dh2228fv";
+			reg = <0>;
+			spi-max-frequency = <100000>;
+		};
+	};
+};

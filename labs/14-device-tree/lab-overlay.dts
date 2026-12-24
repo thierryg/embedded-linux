@@ -1,0 +1,42 @@
+/*
+ * lab-overlay.dts - device tree overlay for the QEMU virt machine.
+ *
+ * The machine has a PL061 GPIO controller. The overlay adds, on its lines:
+ *   GPIO 4  a LED handled by the standard gpio-leds driver
+ *   GPIO 5  a push button handled by the standard gpio-keys driver
+ *   GPIO 6  a device of our own, handled by labblink.c
+ * Compile: dtc -@ -I dts -O dtb -o lab-overlay.dtbo lab-overlay.dts
+ */
+/dts-v1/;
+/plugin/;
+
+#define GPIO_ACTIVE_HIGH 0
+#define GPIO_ACTIVE_LOW 1
+#define KEY_ENTER 28
+
+&{/} {
+	leds {
+		compatible = "gpio-leds";
+		led-status {
+			label = "lab:green:status";
+			gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
+			linux,default-trigger = "heartbeat";
+		};
+	};
+
+	lab-buttons {
+		compatible = "gpio-keys";
+		button-ok {
+			label = "OK";
+			linux,code = <KEY_ENTER>;
+			gpios = <&gpio0 5 GPIO_ACTIVE_LOW>;
+			debounce-interval = <20>; /* ms */
+		};
+	};
+
+	blinker {
+		compatible = "lab,blinker";
+		out-gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
+		period-ms = <200>;
+	};
+};

@@ -1,0 +1,12 @@
+# /etc/inittab for BusyBox init. Format: device::action:command
+# The first field is a terminal (empty: the console); the second (run levels) is
+# ignored by BusyBox.
+
+# once, before everything else; init waits for the end of the script
+::sysinit:/etc/init.d/rcS
+# a shell on the console, started after Enter is pressed, restarted at exit
+::askfirst:-/bin/sh
+# Ctrl+Alt+Del
+::ctrlaltdel:/sbin/reboot
+# before halt, reboot and poweroff
+::shutdown:/etc/init.d/rcK

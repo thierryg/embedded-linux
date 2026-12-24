@@ -1,0 +1,9 @@
+# login.exp - wait for the shell of the Debian system and look around.
+set timeout 300
+spawn [file dirname [info script]]/run.sh
+expect {
+    -re {root@debian-lab:.*# } { }
+    timeout { puts "timeout"; exit 1 }
+}
+send "systemctl is-system-running --wait; . /etc/os-release; echo \"\$PRETTY_NAME on \$(uname -m)\"; dpkg -l | grep -c ^ii; df -h / | tail -1; systemctl poweroff\r"
+expect "Power down"

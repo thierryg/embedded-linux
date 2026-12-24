@@ -1,0 +1,5 @@
+digraph g { rankdir=LR; nodesep=0.3; ranksep=0.4; node[shape=note,style=filled,fontname="DejaVu Sans",fontsize=10,fillcolor="#f5f5f5"]; edge[fontname="DejaVu Sans",fontsize=9];
+ subgraph cluster_d { label="Developer: autoreconf -i"; fontname="DejaVu Sans"; style=rounded; color="#5577aa"; ac[label="configure.ac",fillcolor="#fff4e0"]; am[label="Makefile.am",fillcolor="#fff4e0"];
+ node[shape=ellipse,fillcolor="#eef3fb"]; autoconf; autoheader; automake; node[shape=note,fillcolor="#f5f5f5"]; conf[label="configure"]; ch[label="config.h.in"]; mi[label="Makefile.in"]; }
+ subgraph cluster_u { label="User: ./configure --host=…"; fontname="DejaVu Sans"; style=rounded; color="#55aa77"; run[label="run configure",shape=ellipse,fillcolor="#eef3fb"]; h[label="config.h",fillcolor="#e6f5e6"]; mk[label="Makefile",fillcolor="#e6f5e6"]; }
+ ac->autoconf->conf; ac->autoheader->ch; am->automake->mi; ac->automake; conf->run; ch->run; mi->run; run->h; run->mk; }

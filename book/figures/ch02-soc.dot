@@ -1,0 +1,9 @@
+digraph g { rankdir=LR; nodesep=0.22; ranksep=0.7; node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=10,fillcolor="#eef3fb"]; edge[dir=both,arrowsize=0.6,fontname="DejaVu Sans",fontsize=9];
+ subgraph cluster_s { label="System on chip"; fontname="DejaVu Sans"; style="rounded"; color="#5577aa";
+  cpu[label="CPU cores\n+ MMU, caches",fillcolor="#dbe7fa"]; rom[label="Boot ROM\nSRAM",fillcolor="#dbe7fa"]; gpu[label="GPU, video",fillcolor="#dbe7fa"];
+  bus[label="Internal\nbus",height=3.4,fillcolor="#f5f5f5"];
+  ddr[label="DRAM controller"]; sto[label="eMMC / SD, NAND,\nSPI controllers"]; uart[label="UART"]; i2c[label="I2C, GPIO, PWM"]; net[label="Ethernet MAC"]; usb[label="USB"]; disp[label="Display"]; }
+ {rank=same; cpu; rom; gpu}
+ cpu->bus; rom->bus; gpu->bus; bus->ddr; bus->sto; bus->uart; bus->i2c; bus->net; bus->usb; bus->disp;
+ node[fillcolor="#fff4e0"]; ram[label="SDRAM"]; fl[label="Flash, SD card"]; con[label="Serial console"]; sens[label="Sensors, LEDs, buttons,\npower management"]; phy[label="PHY + connector"]; dev[label="Devices"]; lcd[label="LCD, HDMI"];
+ ddr->ram; sto->fl; uart->con; i2c->sens; net->phy; usb->dev; disp->lcd; }

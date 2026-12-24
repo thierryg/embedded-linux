@@ -1,0 +1,76 @@
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,
+  UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf, Scale=0.92,
+  UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setmonofont{DejaVu Sans Mono}[Scale=0.80]
+\usepackage{newunicodechar}
+\newfontfamily\symbolfont{DejaVu Sans}[Scale=0.85]
+\newunicodechar{→}{{\symbolfont →}}
+\newunicodechar{←}{{\symbolfont ←}}
+\newunicodechar{↔}{{\symbolfont ↔}}
+\newunicodechar{⇒}{{\symbolfont ⇒}}
+\newunicodechar{≥}{{\symbolfont ≥}}
+\newunicodechar{≤}{{\symbolfont ≤}}
+\newunicodechar{≠}{{\symbolfont ≠}}
+\newunicodechar{≈}{{\symbolfont ≈}}
+\newunicodechar{✓}{{\symbolfont ✓}}
+\newunicodechar{✗}{{\symbolfont ✗}}
+
+% xurl and fvextra are missing from the RHEL 9 repositories: degrade gracefully.
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{makeidx}
+\makeindex
+
+% Code: small, framed, breakable.
+\usepackage{fancyvrb}
+\IfFileExists{fvextra.sty}{\usepackage{fvextra}%
+  \fvset{breaklines=true,breakanywhere=true,
+    breaksymbolleft=\tiny\ensuremath{\hookrightarrow}}}{}
+\fvset{fontsize=\footnotesize}
+\makeatletter
+\@ifundefined{Highlighting}{}{%
+  \RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},
+    fontsize=\footnotesize}}
+\makeatother
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\footnotesize,frame=leftline,
+  framesep=3mm,rulecolor=\color{black!25}}
+\usepackage{needspace}
+\newcommand{\listingtitle}[1]{\par\needspace{6\baselineskip}\medskip\noindent
+  {\sffamily\bfseries\footnotesize\color{black!65}#1}\par\nobreak\vspace{-2pt}}
+
+% Call-out boxes.
+\usepackage[most]{tcolorbox}
+\newcommand{\newlspbox}[2]{\newtcolorbox{lsp#1}[1]{breakable,enhanced,
+  colback=#2!4,colframe=#2!65!black,boxrule=0pt,leftrule=2.5pt,arc=0pt,
+  left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,before skip=9pt,after skip=9pt,
+  fonttitle=\sffamily\bfseries\small,coltitle=#2!65!black,colbacktitle=#2!4,
+  titlerule=0pt,toptitle=1.5mm,bottomtitle=0mm,title={##1}}}
+\newlspbox{note}{blue}
+\newlspbox{tip}{green}
+\newlspbox{warning}{red}
+\newlspbox{portability}{violet}
+\newlspbox{history}{orange}
+\newlspbox{exercises}{teal}
+
+% Headings and page style.
+\usepackage{titlesec}
+\titleformat{\chapter}[display]{\sffamily\bfseries\huge}
+  {\normalsize\color{black!55}\MakeUppercase{\chaptertitlename}\ \thechapter}{6pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{22pt}
+\titleformat*{\section}{\sffamily\bfseries\Large}
+\titleformat*{\subsection}{\sffamily\bfseries\large}
+\titleformat*{\subsubsection}{\sffamily\bfseries\normalsize}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\nouppercase{\leftmark}}
+\fancyhead[R]{\sffamily\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{3em}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,parsep=0pt,topsep=4pt}
+\setcounter{tocdepth}{2}
+\usepackage{float}
+\floatplacement{figure}{H}
+\usetikzlibrary{arrows.meta}

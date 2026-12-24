@@ -1,0 +1,5 @@
+digraph g { rankdir=LR; nodesep=0.12; ranksep=0.5; node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=10,fillcolor="#eef3fb"]; edge[fontname="DejaVu Sans",fontsize=9,arrowsize=0.6];
+ e[label="external/",fillcolor="#fff4e0"]; e->d[arrowhead=none]; e->c[arrowhead=none]; e->b[arrowhead=none]; e->p[arrowhead=none];
+ d[label="external.desc, Config.in, external.mk\n(name, menu, recipes to include)"]; c[label="configs/emblab_*_defconfig"]; b[label="board/emblab/\nkernel configurations, overlay, hashes"]; p[label="package/labd, package/labinfo\nConfig.in, .mk, init scripts, sources"];
+ br[label="buildroot-2026.11/\n(unmodified)",fillcolor="#f5f5f5"]; o[label="build/ (O=)",fillcolor="#e6f5e6"]; i[label="images/\nImage, rootfs.ext2,\nrootfs.squashfs",fillcolor="#e6f5e6"];
+ d->br; c->br; b->br; p->br; br->o->i; }

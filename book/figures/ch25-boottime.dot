@@ -1,0 +1,3 @@
+digraph g { rankdir=LR; nodesep=0.2; ranksep=0.25; node[shape=box,style="filled",fontname="DejaVu Sans",fontsize=10,fillcolor="#eef3fb"]; edge[arrowsize=0.6];
+ r[label="Boot ROM\nSPL"]; u[label="U-Boot"]; l[label="Load and\ndecompress\nthe kernel"]; k[label="Kernel\ninitialization"]; i[label="init,\nservices"]; a[label="Application",fillcolor="#e6f5e6"]; r->u->l->k->i->a;
+ node[shape=note,fillcolor="#fff4e0",fontsize=9]; edge[style=dotted,arrowhead=none]; u1[label="no countdown,\nfalcon mode"]; l1[label="smaller kernel,\nfaster bus, LZ4"]; k1[label="quiet, fewer drivers,\ninitcall_debug"]; i1[label="application first,\nnetwork later"]; u->u1; l->l1; k->k1; i->i1; {rank=same;u;u1} {rank=same;l;l1} {rank=same;k;k1} {rank=same;i;i1} }

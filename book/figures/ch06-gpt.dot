@@ -1,0 +1,2 @@
+digraph g { node[shape=record,style=filled,fontname="DejaVu Sans",fontsize=10,fillcolor="#eef3fb"];
+ d[label="LBA 0\nprotective\nMBR|LBA 1\nprimary\nheader|LBA 2–33\n128 entries|(alignment)|LBA 2048\nESP (FAT)|rootfs|data|copy of the\nentries|last LBA\ncopy of the\nheader"]; }

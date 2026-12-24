@@ -1,0 +1,33 @@
+# netboot.exp - type the network boot commands at the U-Boot prompt.
+# Usage: expect netboot.exp TFTP-DIRECTORY     (from $LAB_WORK/out/u-boot)
+set timeout 120
+set tftp [lindex $argv 0]
+spawn qemu-system-aarch64 -M virt -cpu cortex-a53 -smp 2 -m 256M -nographic \
+    -no-reboot -bios u-boot.bin -dtb control.dtb \
+    -netdev user,id=n0,tftp=$tftp,bootfile=Image \
+    -device virtio-net-device,netdev=n0
+# U-Boot of lab 10 has a fixed boot command: stop it and type our own.
+expect "stop autoboot"
+send " "
+expect "=> "
+# address, server and boot file name come from DHCP; the file is then loaded
+send "dhcp 0x48000000\r"
+expect -re {Bytes transferred = \d+}
+expect "=> "
+send "setenv bootargs console=ttyAMA0 quiet root=/dev/nfs ip=dhcp nfsroot=10.0.2.2:/target,vers=4.2,tcp rw\r"
+expect "=> "
+# The control tree of U-Boot also describes the machine to Linux.
+send "booti 0x48000000 - \${fdtcontroladdr}\r"
+expect {
+    "system ready" { }
+    "Kernel panic" { exit 1 }
+    timeout { puts "timeout"; exit 1 }
+}
+expect "activate this console"
+send "\r"
+expect "# "
+send "mount | grep ' / '; echo written by the board > /root/proof; sync; poweroff -f\r"
+expect {
+    "Power down" { }
+    timeout { puts "timeout"; exit 1 }
+}

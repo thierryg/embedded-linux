@@ -1,0 +1,77 @@
+
+
+U-Boot 2026.10-lab (Dec 24 2026 - 11:25:38 +0000)
+
+DRAM:  256 MiB
+using memory 0x4e44f000-0x4f48f000 for malloc()
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 64 MiB
+Loading Environment from nowhere...Loading Environment from nowhere... OK
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+No USB controllers found
+Net:   eth0: virtio-net#30
+
+Hit any key to stop autoboot: 2Hit any key to stop autoboot: 1Hit any key to stop autoboot: 0
+7309958 bytes read in 18 ms (387.3 MiB/s)
+## Loading kernel (any) from FIT Image at 48000000 ...
+   Using 'lab' configuration
+   Verifying Hash Integrity ... sha256,rsa2048:dev+ OK
+   Trying 'kernel' kernel subimage
+     Description:  Linux
+     Created:      2026-12-24  11:25:45 UTC
+     Type:         Kernel Image
+     Compression:  gzip compressed
+     Data Start:   0x480000b8
+     Data Size:    5069362 Bytes = 4.8 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: 0x40200000
+     Entry Point:  0x40200000
+     Hash algo:    sha256
+     Hash value:   f1f2f44eb4aa3cdf36ab3961a63ba46c87c050271e1dbfeb84d8eb493e406f2d
+   Verifying Hash Integrity ... sha256+ OK
+## Loading ramdisk (any) from FIT Image at 48000000 ...
+   Using 'lab' configuration
+   Verifying Hash Integrity ... sha256,rsa2048:dev+ OK
+   Trying 'ramdisk' ramdisk subimage
+     Description:  BusyBox root file system
+     Created:      2026-12-24  11:25:45 UTC
+     Type:         RAMDisk Image
+     Compression:  uncompressed
+     Data Start:   0x485d5cb8
+     Data Size:    1189966 Bytes = 1.1 MiB
+     Architecture: AArch64
+     OS:           Linux
+     Load Address: unavailable
+     Entry Point:  unavailable
+     Hash algo:    sha256
+     Hash value:   81d76c4d4ccb419063f3195d90793ba510273c9658c086f9e778711de68bfbf8
+   Verifying Hash Integrity ... sha256+ OK
+## Loading fdt (any) from FIT Image at 48000000 ...
+   Using 'lab' configuration
+   Verifying Hash Integrity ... sha256,rsa2048:dev+ OK
+   Trying 'fdt' fdt subimage
+     Description:  QEMU virt device tree
+     Created:      2026-12-24  11:25:45 UTC
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x484d5be8
+     Data Size:    1048576 Bytes = 1 MiB
+     Architecture: AArch64
+     Hash algo:    sha256
+     Hash value:   96fb2ad180dfd1c12ac5b49e78b05b35a9a3de9526e75f945b3eeb1a6e702551
+   Verifying Hash Integrity ... sha256+ OK
+   Booting using the fdt blob at 0x484d5be8
+Working FDT set to 484d5be8
+   Uncompressing Kernel Image to 40200000
+   Loading Ramdisk to 4d106000, end 4d22884e ... OK
+   Loading Device Tree to 000000004d003000, end 000000004d105fff ... OK
+Working FDT set to 4d003000
+
+Starting kernel ...
+
+system ready after 1.16 s
+
+Please press Enter to activate this console. qemu-system-aarch64: terminating on signal 15 from pid 10 (timeout)

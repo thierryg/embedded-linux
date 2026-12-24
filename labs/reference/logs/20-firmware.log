@@ -1,0 +1,53 @@
+
+U-Boot SPL 2026.10-fw (Dec 24 2026 - 12:50:21 +0000)
+Trying to boot from SPI
+
+
+U-Boot 2026.10-fw (Dec 24 2026 - 12:50:21 +0000)
+
+CPU:   QEMU Virtual CPU version 2.5+
+DRAM:  512 MiB
+Core:  20 devices, 13 uclasses, devicetree: separate
+Loading Environment from nowhere...Loading Environment from nowhere... OK
+Model: QEMU x86 (I440FX)
+Net:         eth_initialize() No ethernet found.
+
+Hit any key to stop autoboot: 1Hit any key to stop autoboot: 0
+
+Partition Map for virtio device 0  --   Partition Type: EFI
+
+Part	Start LBA	End LBA		Name
+	Attributes
+	Type GUID
+	Partition GUID
+  1	0x00000800	0x000147ff	"ESP"
+	attrs:	0x0000000000000000
+	type:	c12a7328-f81f-11d2-ba4b-00a0c93ec93b
+		(EFI System Partition)
+	guid:	30aefab6-8cbf-49c9-b7dc-032ed88069ff
+4572160 bytes read in 7 ms (622.9 MiB/s)
+78efi_var_from_storage() No EFI variables loaded
+       efi_run_image() Booting /EFI\BOOT\BOOTX64.EFI
+Linux version 7.3.11-uefi (@68b029c70fa7) (gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #4 PREEMPT Thu Dec 24 12:50:13 UTC 2026
+Kernel command line: console=ttyS0 loglevel=6 root=/dev/sdb3 init=/sbin/init rootwait ro
+acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+SCSI subsystem initialized
+ACPI: Failed to create genetlink family for ACPI event
+Warning: Processor Platform Limit event detected, but not handled.
+Consider compiling CPUfreq support into your kernel.
+virtio_blk virtio0: [vda] 84008 512-byte logical blocks (43.0 MB/41.0 MiB)
+Warning: unable to open an initial console.
+LINUX: 7.3.11-uefi on x86_64
+efi: EFI v2.11 by Das U-Boot
+BOOT: UEFI, 64-bit firmware
+VARIABLES: 10
+Boot0000 BootOrder SecureBoot SetupMode 
+major minor  #blocks  name
+
+ 254        0      42004 vda
+ 254        1      40960 vda1
+/mnt/EFI/BOOT/BOOTX64.EFI
+/mnt/bzImage
+/mnt/ubootefi.var
+LAB20 DONE
+reboot: Power down

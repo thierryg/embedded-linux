@@ -1,0 +1,7 @@
+config BR2_PACKAGE_LABD
+	bool "labd"
+	depends on BR2_USE_MMU # fork()
+	help
+	  A small status daemon: it answers HTTP requests on port 8080
+	  with the uptime and load of the board, reloads its
+	  configuration on SIGHUP and blinks a LED.

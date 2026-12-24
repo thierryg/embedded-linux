@@ -1,0 +1,6 @@
+digraph g { rankdir=LR; nodesep=0.25; ranksep=1.6; node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=10,fillcolor="#eef3fb"]; edge[fontname="DejaVu Sans",fontsize=9];
+ subgraph cluster_h { label="Host (PC)"; fontname="DejaVu Sans"; style=rounded; color="#5577aa";
+  term[label="Terminal program\n(picocom, tio)"]; srv[label="DHCP, TFTP,\nNFS servers"]; gdb[label="Cross debugger\n(gdb-multiarch)"]; tc[label="Cross toolchain,\nsources, build system"]; }
+ subgraph cluster_t { label="Target (board)"; fontname="DejaVu Sans"; style=rounded; color="#aa7755"; node[fillcolor="#fff4e0"];
+  uart[label="UART: boot loader,\nkernel, shell"]; eth[label="Ethernet"]; gs[label="gdbserver"]; fl[label="Flash, SD card"]; }
+ term->uart[dir=both,label="USB-serial adapter"]; srv->eth[dir=both,label="kernel, root file system"]; gdb->gs[dir=both,label="TCP"]; tc->fl[label="SD card, JTAG, USB\n(first installation)"]; }

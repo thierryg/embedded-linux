@@ -1,0 +1,12 @@
+#!/bin/sh
+# S15flash - make the NOR flash visible when the boot loader describes its
+# partitions (mtdparts= on the command line, lab 19).
+case $1 in
+start)
+	grep -q 'mtdparts=' /proc/cmdline || exit 0
+	printf 'Opening the NOR flash: '
+	modprobe physmap && [ -c /dev/mtd2 ] || { echo FAIL; exit 1; }
+	# The user of labd may read the environment; only root may change it.
+	chgrp labd /dev/mtd1 /dev/mtd2 && chmod 640 /dev/mtd1 /dev/mtd2 && echo OK
+	;;
+esac

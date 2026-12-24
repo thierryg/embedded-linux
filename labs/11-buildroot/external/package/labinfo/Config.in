@@ -1,0 +1,5 @@
+config BR2_PACKAGE_LABINFO
+	bool "labinfo"
+	help
+	  Print how a program was built (C library, architecture,
+	  compiler). Example of a package based on the autotools.

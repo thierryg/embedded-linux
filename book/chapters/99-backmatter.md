@@ -1,0 +1,13 @@
+```{=latex}
+\backmatter
+\cleardoublepage
+\phantomsection\label{bibliography-page}
+\addcontentsline{toc}{chapter}{Bibliography}
+\nocite{*}
+\renewcommand{\bibname}{Bibliography}
+\bibliography{references}
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Index}
+{\small\sloppy\printindex}
+```

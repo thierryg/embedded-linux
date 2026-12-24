@@ -1,0 +1,22 @@
+/book/build/
+__pycache__/
+/labs/*/build/
+*.o
+*.ko
+*.mod
+*.mod.c
+.*.cmd
+Module.symvers
+modules.order
+*.dtb
+*.dtbo
+/labs/06-kernel-module/labtest
+/labs/13-flash/ubitool
+/labs/15-gpio-i2c-spi/gpiowatch
+/labs/15-gpio-i2c-spi/i2ctemp
+/labs/15-gpio-i2c-spi/spixfer
+/labs/17-realtime/latency
+# archives: too large for most git servers (see cache/README.md)
+/cache/*
+!/cache/README.md
+!/cache/SHA256SUMS

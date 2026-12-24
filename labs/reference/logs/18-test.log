@@ -1,0 +1,431 @@
+spawn /book/labs/18-full-chain/run.sh
+
+
+U-Boot 2026.10-chain (Dec 24 2026 - 12:11:27 +0000)
+
+DRAM:  256 MiB
+using memory 0x4e44e000-0x4f48e000 for malloc()
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 64 MiB
+Loading Environment from nowhere...Loading Environment from nowhere... OK
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+No USB controllers found
+Net:   eth0: virtio-net#30
+[?25h
+[2KHit any key to stop autoboot: 2[2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+Scanning for bootflows with label 'virtio'
+Seq  Method       State   Uclass    Part  Name                      Filename
+---  -----------  ------  --------  ----  ------------------------  ----------------
+Hunting with: virtio
+Scanning bootdev 'virtio-blk#31.bootdev':
+  0  extlinux     ready   virtio       1  virtio-blk#31.bootdev.par /extlinux/extlinux.conf
+** Booting bootflow 'virtio-blk#31.bootdev.part_1' with extlinux
+Embedded Linux labs
+1:	Buildroot system (ext4, read-write)
+2:	Rescue system (SquashFS, read-only)
+Enter choice: 1:	Buildroot system (ext4, read-write)
+Retrieving file: /Image
+append: console=ttyAMA0 root=PARTLABEL=rootfs rootwait rw
+## Flattened Device Tree blob at 40000000
+   Booting using the fdt blob at 0x40000000
+Working FDT set to 40000000
+   Loading Device Tree to 000000004d229000, end 000000004d32bfff ... OK
+Working FDT set to 4d229000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.000000] Linux version 7.3.11-lab (@6aa61569c37f) (aarch64-buildroot-linux-uclibc-gcc.br_real (Buildroot 2026.11) 15.3.0, GNU ld (GNU Binutils) 2.46.1) #2 SMP PREEMPT Thu Dec 24 12:08:07 UTC 2026
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000040000000-0x000000004fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000004fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000004fffffff]
+[    0.000000] percpu: Embedded 27 pages/cpu s73432 r8192 d28968 u110592
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: kernel page table isolation disabled by kernel configuration
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyAMA0 root=PARTLABEL=rootfs rootwait rw
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 0MB
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 0MB
+[    0.000000] software IO TLB: mapped [mem 0x000000004fe47000-0x000000004fec7000] (0MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 65536
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] ftrace: allocating 26178 entries in 103 pages
+[    0.000000] ftrace: allocated 103 pages with 5 groups
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=2.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000063] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.002456] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.002593] pid_max: default: 32768 minimum: 301
+[    0.008208] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.008249] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.014915] VFS: Finished mounting rootfs on nullfs
+[    0.040338] rcu: Hierarchical SRCU implementation.
+[    0.040376] rcu: 	Max phase no-delay instances is 1000.
+[    0.041375] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.044216] smp: Bringing up secondary CPUs ...
+[    0.047075] Detected VIPT I-cache on CPU1
+[    0.047832] CPU1: Booted secondary processor 0x0000000001 [0x410fd034]
+[    0.050078] smp: Brought up 1 node, 2 CPUs
+[    0.050107] SMP: Total of 2 processors activated.
+[    0.050129] CPU: All CPU(s) started at EL1
+[    0.050189] CPU features: detected: 32-bit EL0 Support
+[    0.050241] CPU features: detected: CRC32 instructions
+[    0.055304] alternatives: applying system-wide alternatives
+[    0.087286] Memory: 240664K/262144K available (8064K kernel code, 1482K rwdata, 1988K rodata, 832K init, 257K bss, 18732K reserved, 0K cma-reserved)
+[    0.101377] devtmpfs: initialized
+[    0.118873] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.178707] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.178982] 29552 pages in range for non-PLT usage
+[    0.179020] 521072 pages in range for PLT usage
+[    0.183542] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.188130] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[    0.190683] ASID allocator initialised with 65536 entries
+[    0.191041] Serial: AMBA PL011 UART driver
+[    0.214665] 9000000.pl011: ttyAMA0 MMIO:0x0000000009000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.216292] printk: console [ttyAMA0] enabled
+[    0.263503] clocksource: Switched to clocksource arch_sys_counter
+[    0.270989] NET: Registered PF_INET protocol family
+[    0.272246] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.283004] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    0.283363] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.283524] TCP bind hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    0.283708] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.285232] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.286441] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.290139] RPC: Registered named UNIX socket transport module.
+[    0.290191] RPC: Registered udp transport module.
+[    0.290224] RPC: Registered tcp transport module.
+[    0.291099] RPC: Registered tcp-with-tls transport module.
+[    0.291124] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.302633] workingset: timestamp_bits=62 (anon: 57) max_order=16 bucket_order=0 (anon: 0)
+[    0.304075] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.307244] NFS: Registering the id_resolver key type
+[    0.307596] Key type id_resolver registered
+[    0.307630] Key type id_legacy registered
+[    0.307902] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.307976] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.308860] jffs2: version 2.2. © 2001-2006 Red Hat, Inc.
+[    0.316627] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    0.317356] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    0.317865] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    0.317921] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    0.319343] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    0.319884] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    0.321136] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    0.321378] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.321439] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.321482] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    0.321491] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    0.323707] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    0.327869] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    0.327906] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[    0.327918] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[    0.351192] loop: module loaded
+[    0.352034] virtio_blk virtio1: 1/0/0 default/read/poll queues
+[    0.356169] virtio_blk virtio1: [vda] 132968 512-byte logical blocks (68.1 MB/64.9 MiB)
+[    0.368533]  vda: vda1 vda2 vda3
+[    0.381630] rtc-pl031 9010000.pl031: registered as rtc0
+[    0.382844] rtc-pl031 9010000.pl031: setting system clock to 2026-12-24T12:11:35 UTC (1798114295)
+[    0.383471] i2c_dev: i2c /dev entries driver
+[    0.384459] NET: Registered PF_PACKET protocol family
+[    0.384548] Key type dns_resolver registered
+[    0.936363] clk: Disabling unused clocks
+[    0.976319] EXT4-fs (vda2): mounted filesystem b91a30e5-c61e-4c30-811c-b14d32cc33a0 r/w with ordered data mode. Quota mode: disabled.
+[    0.976615] VFS: Mounted root (ext4 filesystem) on device 254:2.
+[    0.977652] devtmpfs: mounted
+[    0.979182] VFS: Pivoted into new rootfs
+[    1.002131] Freeing unused kernel memory: 832K
+[    1.004523] Run /sbin/init as init process
+[    1.103303] EXT4-fs (vda2): re-mounted b91a30e5-c61e-4c30-811c-b14d32cc33a0.
+Saving 256 bits of creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting network: udhcpc: started, v1.38.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 10.0.2.15, server 10.0.2.2
+udhcpc: lease of 10.0.2.15 obtained from 10.0.2.2, lease time 86400
+deleting routers
+adding dns 10.0.2.3
+OK
+Starting crond: OK
+Starting labd: OK
+
+Embedded Linux lab
+emblab login: root
+Embedded Linux labs - system built by Buildroot
+# labinfo; cat /proc/cmdline; mount | grep ' / '; echo saved > /root/proof; sync
+; echo STEP1=$?
+compiler: gcc 15.3.0
+pointers: 64 bits, little endian
+C library: uClibc-ng 1.0.60
+kernel: Linux 7.3.11-lab on aarch64
+console=ttyAMA0 root=PARTLABEL=rootfs rootwait rw
+/dev/root on / type ext4 (rw,relatime)
+STEP1=0
+
+kernel  7.3.11-lab aarch64
+uptime  2 s
+free    223852 KiB
+beats   0
+# reboot
+# Stopping labd: OK
+Stopping crond: stopped /usr/sbin/crond (pid 118)
+OK
+Stopping network: OK
+Stopping klogd: stopped /sbin/klogd (pid 71)
+OK
+Stopping syslogd: stopped /sbin/syslogd (pid 67)
+OK
+Seeding 256 bits and crediting
+Saving 256 bits of creditable seed for next boot
+umount: devtmpfs busy - remounted read-only
+[    2.369010] EXT4-fs (vda2): re-mounted b91a30e5-c61e-4c30-811c-b14d32cc33a0 ro.
+The system is going down NOW!
+Sent SIGTERM to all processes
+Sent SIGKILL to all processes
+Requesting system reboot
+[    4.376981] reboot: Restarting system
+
+
+U-Boot 2026.10-chain (Dec 24 2026 - 12:11:27 +0000)
+
+DRAM:  256 MiB
+using memory 0x4e44e000-0x4f48e000 for malloc()
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 64 MiB
+Loading Environment from nowhere...Loading Environment from nowhere... OK
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+No USB controllers found
+Net:   eth0: virtio-net#30
+[?25h
+[2KHit any key to stop autoboot: 2[2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+Scanning for bootflows with label 'virtio'
+Seq  Method       State   Uclass    Part  Name                      Filename
+---  -----------  ------  --------  ----  ------------------------  ----------------
+Hunting with: virtio
+Scanning bootdev 'virtio-blk#31.bootdev':
+  0  extlinux     ready   virtio       1  virtio-blk#31.bootdev.par /extlinux/extlinux.conf
+** Booting bootflow 'virtio-blk#31.bootdev.part_1' with extlinux
+Embedded Linux labs
+1:	Buildroot system (ext4, read-write)
+2:	Rescue system (SquashFS, read-only)
+Enter choice: 2
+2:	Rescue system (SquashFS, read-only)
+Retrieving file: /Image
+append: console=ttyAMA0 root=PARTLABEL=rescue rootfstype=squashfs rootwait ro
+## Flattened Device Tree blob at 40000000
+   Booting using the fdt blob at 0x40000000
+Working FDT set to 40000000
+   Loading Device Tree to 000000004d229000, end 000000004d32bfff ... OK
+Working FDT set to 4d229000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.000000] Linux version 7.3.11-lab (@6aa61569c37f) (aarch64-buildroot-linux-uclibc-gcc.br_real (Buildroot 2026.11) 15.3.0, GNU ld (GNU Binutils) 2.46.1) #2 SMP PREEMPT Thu Dec 24 12:08:07 UTC 2026
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000040000000-0x000000004fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000004fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000004fffffff]
+[    0.000000] percpu: Embedded 27 pages/cpu s73432 r8192 d28968 u110592
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: kernel page table isolation disabled by kernel configuration
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyAMA0 root=PARTLABEL=rescue rootfstype=squashfs rootwait ro
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 0MB
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 0MB
+[    0.000000] software IO TLB: mapped [mem 0x000000004fe47000-0x000000004fec7000] (0MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 65536
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] ftrace: allocating 26178 entries in 103 pages
+[    0.000000] ftrace: allocated 103 pages with 5 groups
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=2.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000059] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.002428] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.002564] pid_max: default: 32768 minimum: 301
+[    0.008022] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.008055] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.015006] VFS: Finished mounting rootfs on nullfs
+[    0.041767] rcu: Hierarchical SRCU implementation.
+[    0.041825] rcu: 	Max phase no-delay instances is 1000.
+[    0.043473] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.047680] smp: Bringing up secondary CPUs ...
+[    0.050556] Detected VIPT I-cache on CPU1
+[    0.051256] CPU1: Booted secondary processor 0x0000000001 [0x410fd034]
+[    0.054008] smp: Brought up 1 node, 2 CPUs
+[    0.054034] SMP: Total of 2 processors activated.
+[    0.054054] CPU: All CPU(s) started at EL1
+[    0.054108] CPU features: detected: 32-bit EL0 Support
+[    0.054164] CPU features: detected: CRC32 instructions
+[    0.056994] alternatives: applying system-wide alternatives
+[    0.089777] Memory: 240664K/262144K available (8064K kernel code, 1482K rwdata, 1988K rodata, 832K init, 257K bss, 18732K reserved, 0K cma-reserved)
+[    0.104372] devtmpfs: initialized
+[    0.115512] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.115934] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.116183] 29552 pages in range for non-PLT usage
+[    0.116226] 521072 pages in range for PLT usage
+[    0.121332] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.125485] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[    0.127988] ASID allocator initialised with 65536 entries
+[    0.128266] Serial: AMBA PL011 UART driver
+[    0.151243] 9000000.pl011: ttyAMA0 MMIO:0x0000000009000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    0.152795] printk: console [ttyAMA0] enabled
+[    0.207599] clocksource: Switched to clocksource arch_sys_counter
+[    0.220576] NET: Registered PF_INET protocol family
+[    0.221887] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.225003] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    0.225293] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.225439] TCP bind hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    0.225604] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.227094] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.228268] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.236236] RPC: Registered named UNIX socket transport module.
+[    0.236333] RPC: Registered udp transport module.
+[    0.236356] RPC: Registered tcp transport module.
+[    0.236373] RPC: Registered tcp-with-tls transport module.
+[    0.236397] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.247750] workingset: timestamp_bits=62 (anon: 57) max_order=16 bucket_order=0 (anon: 0)
+[    0.250723] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.256655] NFS: Registering the id_resolver key type
+[    0.257213] Key type id_resolver registered
+[    0.257270] Key type id_legacy registered
+[    0.257751] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.257892] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.258507] jffs2: version 2.2. © 2001-2006 Red Hat, Inc.
+[    0.277762] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    0.279892] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    0.281556] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    0.281622] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    0.282025] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    0.282481] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    0.283711] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    0.283909] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.283961] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.284001] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    0.284009] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    0.284800] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    0.289475] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    0.289510] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[    0.289520] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[    0.319686] loop: module loaded
+[    0.321281] virtio_blk virtio1: 1/0/0 default/read/poll queues
+[    0.328505] virtio_blk virtio1: [vda] 132968 512-byte logical blocks (68.1 MB/64.9 MiB)
+[    0.348967]  vda: vda1 vda2 vda3
+[    0.375896] rtc-pl031 9010000.pl031: registered as rtc0
+[    0.376943] rtc-pl031 9010000.pl031: setting system clock to 2026-12-24T12:11:42 UTC (1798114302)
+[    0.378185] i2c_dev: i2c /dev entries driver
+[    0.380303] NET: Registered PF_PACKET protocol family
+[    0.380525] Key type dns_resolver registered
+[    0.980302] clk: Disabling unused clocks
+[    0.994097] VFS: Mounted root (squashfs filesystem) readonly on device 254:3.
+[    0.996701] devtmpfs: mounted
+[    0.998681] VFS: Pivoted into new rootfs
+[    1.027874] Freeing unused kernel memory: 832K
+[    1.030311] Run /sbin/init as init process
+seedrng: can't create directory '/var/lib/seedrng': Read-only file system
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting network: udhcpc: started, v1.38.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 10.0.2.15, server 10.0.2.2
+udhcpc: lease of 10.0.2.15 obtained from 10.0.2.2, lease time 86400
+deleting routers
+adding dns 10.0.2.3
+OK
+Starting crond: OK
+Starting labd: OK
+
+Embedded Linux lab
+emblab login: root
+Embedded Linux labs - system built by Buildroot
+# mount | grep ' / '; mount -o ro /dev/vda2 /mnt; cat /mnt/root/proof; touch /x;
+ echo STEP2=$?
+/dev/root on / type squashfs (ro,relatime,errors=continue)
+[    1.958321] EXT4-fs (vda2): mounted filesystem b91a30e5-c61e-4c30-811c-b14d32cc33a0 ro with ordered data mode. Quota mode: disabled.
+saved
+touch: /x: Read-only file system
+STEP2=1
+poweroff
+# poweroff
+# Stopping labd: OK
+Stopping crond: stopped /usr/sbin/crond (pid 115)
+OK
+Stopping network: OK
+Stopping klogd: stopped /sbin/klogd (pid 67)
+OK
+Stopping syslogd: stopped /sbin/syslogd (pid 63)
+OK
+seedrng: can't create directory '/var/lib/seedrng': Read-only file system
+[    2.377306] EXT4-fs (vda2): unmounting filesystem b91a30e5-c61e-4c30-811c-b14d32cc33a0.
+umount: devtmpfs busy - remounted read-only
+The system is going down NOW!
+Sent SIGTERM to all processes
+Sent SIGKILL to all processes
+Requesting system poweroff
+[    4.394058] reboot: Power down

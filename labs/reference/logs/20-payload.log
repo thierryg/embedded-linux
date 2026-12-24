@@ -1,0 +1,70 @@
+BdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+U-Boot EFI Payload 
+
+
+U-Boot 2026.10-payload (Dec 24 2026 - 12:50:27 +0000)
+
+CPU: x86_64, vendor AMD, device 60fb1h
+DRAM:  767.6 MiB (total 462.4 MiB)
+Core:  15 devices, 11 uclasses, devicetree: separate
+MMC:   
+Loading Environment from nowhere...Loading Environment from nowhere... OK
+Video: 1280x800x32 @ 80000000
+Model: EFI x86 Payload
+Net:   No ethernet found.
+No USB controllers found
+Hit any key to stop autoboot: 1Hit any key to stop autoboot: 0
+scanning bus for devices...
+Target spinup took 0 ms.
+SATA link 1 timeout.
+Target spinup took 0 ms.
+SATA link 3 timeout.
+SATA link 4 timeout.
+SATA link 5 timeout.
+AHCI 0001.0000 32 slots 6 ports 1.5 Gbps 0x3f impl SATA mode
+flags: 64bit ncq only 
+  Device 0: (0:0) Vendor: ATA Prod.: QEMU HARDDISK Rev: 2.5+
+            Type: Hard Disk
+            Capacity: 41.0 MB = 0.0 GB (84009 x 512)
+timeout exit!
+4572160 bytes read in 80 ms (54.5 MiB/s)
+Valid Boot Flag
+Magic signature found
+Linux kernel version 7.3.11-uefi (@68b029c70fa7) #4 PREEMPT Thu Dec 24 12:50:13 UTC 2026
+Building boot_params at 90000
+Loading bzImage at address 100000 (4555776 bytes)
+Kernel command line: "root=/dev/sdb3 init=/sbin/init rootwait ro"
+Kernel loaded at 00100000, setup_base=00090000
+
+Starting kernel ...
+
+Linux version 7.3.11-uefi (@68b029c70fa7) (gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #4 PREEMPT Thu Dec 24 12:50:13 UTC 2026
+Kernel command line: console=ttyS0 loglevel=6 root=/dev/sdb3 init=/sbin/init rootwait ro
+SCSI subsystem initialized
+ACPI: Failed to create genetlink family for ACPI event
+Warning: Processor Platform Limit event detected, but not handled.
+Consider compiling CPUfreq support into your kernel.
+Warning: unable to open an initial console.
+ata1.00: Model 'QEMU HARDDISK', rev '2.5+', applying quirks: bridgeok
+scsi 0:0:0:0: Direct-Access     ATA      QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+sd 0:0:0:0: [sda] 84008 512-byte logical blocks: (43.0 MB/41.0 MiB)
+sd 0:0:0:0: [sda] Write Protect is off
+sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+scsi 2:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+sd 0:0:0:0: [sda] Attached SCSI disk
+LINUX: 7.3.11-uefi on x86_64
+efi: EFI v2.7 by Debian distribution of EDK II
+BOOT: UEFI, 64-bit firmware
+VARIABLES: 23
+Boot0000 Boot0001 Boot0002 BootCurrent BootOptionSupport BootOrder 
+major minor  #blocks  name
+
+   8        0      42004 sda
+   8        1      40960 sda1
+/mnt/EFI/BOOT/BOOTX64.EFI
+/mnt/bzImage
+LAB20 DONE
+sd 0:0:0:0: [sda] Synchronizing SCSI cache
+sd 0:0:0:0: [sda] Stopping disk
+reboot: Power down

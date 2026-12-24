@@ -1,0 +1,8 @@
+digraph g { rankdir=LR; nodesep=0.3; ranksep=0.5; compound=true;
+ node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,fillcolor="#eef3fb"]; edge[fontname="DejaVu Sans",fontsize=10];
+ src[label="Source code\nof every project",fillcolor="#f5f5f5"]; cfg[label="Your configuration,\npatches, applications",fillcolor="#fff4e0"];
+ bs[label="Build system\n(Buildroot, Yocto)",fillcolor="#fff4e0"];
+ subgraph cluster_t { label="On the target"; fontname="DejaVu Sans"; fontsize=11; style=rounded; color="#888888";
+  bl[label="1. Boot loader\n(U-Boot)"]; k[label="2. Kernel\n+ device tree"]; rf[label="3. Root file system\nC library, init, tools"]; app[label="4. Your application",fillcolor="#e6f5e6"]; }
+ tc[label="Cross toolchain"]; src->bs; cfg->bs; bs->tc[label="builds or uses"];
+ tc->bl; tc->k; tc->rf; tc->app; }

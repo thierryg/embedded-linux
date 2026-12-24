@@ -1,0 +1,4 @@
+digraph g { rankdir=LR; nodesep=0.15; ranksep=0.5; node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=10,fillcolor="#eef3fb"]; edge[fontname="DejaVu Sans",fontsize=9,arrowsize=0.6];
+ subgraph cluster_l { label="Layers"; fontname="DejaVu Sans"; style=rounded; color="#5577aa"; m4[label="meta-product (yours)",fillcolor="#fff4e0"]; m3[label="meta-vendor (BSP)"]; m2[label="meta-openembedded, meta-qt…"]; m1[label="OpenEmbedded-Core"]; }
+ conf[label="local.conf, bblayers.conf\nMACHINE, DISTRO",fillcolor="#fff4e0"]; bb[label="BitBake\nparses, sorts the tasks,\nruns them in parallel",fillcolor="#dbe7fa"]; ss[label="Shared state cache",fillcolor="#f5f5f5"]; pk[label="Packages\n(rpm, deb, ipk)",fillcolor="#e6f5e6"]; im[label="Image",fillcolor="#e6f5e6"]; sdk[label="SDK",fillcolor="#e6f5e6"]; sb[label="Licenses, SBOM",fillcolor="#e6f5e6"];
+ m1->bb; m2->bb; m3->bb; m4->bb; conf->bb; bb->ss[dir=both]; bb->pk->im; bb->sdk; bb->sb; }

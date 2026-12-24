@@ -1,0 +1,22 @@
+spawn /book/labs/16-debootstrap/run.sh
+]104]104]104
+Debian GNU/Linux 13 debian-lab ttyAMA0
+
+debian-lab login: root (automatic login)
+
+Linux debian-lab 7.3.11-lab #5 SMP PREEMPT Thu Dec 24 11:49:12 UTC 2026 aarch64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+root@debian-lab:~# systemctl is-system-running --wait; . /etc/os-release; echo "$$PRETTY_NAME on $(uname -m)"; dpkg -l | grep -c ^ii; df -h / | tail -1; systemctll poweroff
+running
+Debian GNU/Linux 13 (trixie) on aarch64
+98
+/dev/root       974M  305M  602M  34% /
+Failed to connect to system scope bus via local transport: No such file or directory
+Failed to connect to system scope bus via local transport: No such file or directory
+]104[   13.454560] reboot: Power down

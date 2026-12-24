@@ -1,0 +1,1 @@
+qemu -net user -net nic,model=rtl8139 -kernel bzImage.i386.5 -hda rootfs.i386.ext2.5 -append "root=/dev/sda rw vga=784"

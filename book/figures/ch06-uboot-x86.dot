@@ -1,0 +1,5 @@
+digraph g { rankdir=LR; nodesep=0.2; ranksep=0.35; node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=10,fillcolor="#eef3fb"]; edge[arrowsize=0.6,fontname="DejaVu Sans",fontsize=9];
+ a0[label="1. Firmware",shape=plaintext,style=""]; a1[label="U-Boot + FSP",fillcolor="#fff4e0"]; a2[label="Linux"]; a0->a1[style=invis]; a1->a2[label="zboot"];
+ b0[label="2. Provides UEFI",shape=plaintext,style=""]; b1[label="U-Boot + FSP",fillcolor="#fff4e0"]; b2[label="GRUB or\nEFI stub"]; b3[label="Linux"]; b0->b1[style=invis]; b1->b2[label="bootefi"]; b2->b3;
+ c0[label="3. Payload of UEFI",shape=plaintext,style=""]; c1[label="UEFI firmware"]; c2[label="u-boot-payload.efi",fillcolor="#fff4e0"]; c3[label="Linux"]; c0->c1[style=invis]; c1->c2[label="ESP"]; c2->c3[label="zboot"];
+ d0[label="4. With coreboot",shape=plaintext,style=""]; d1[label="coreboot or\nSlim Bootloader"]; d2[label="U-Boot",fillcolor="#fff4e0"]; d3[label="Linux"]; d0->d1[style=invis]; d1->d2; d2->d3; }

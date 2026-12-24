@@ -1,0 +1,26 @@
+#!/bin/sh
+# S80labd - start and stop the status daemon (BusyBox init, System V style).
+
+DAEMON=labd
+PIDFILE=/var/run/$DAEMON.pid
+
+# start: runs the daemon in the background as user labd.
+start() {
+	printf 'Starting %s: ' "$DAEMON"
+	if start-stop-daemon -S -q -b -m -p "$PIDFILE" -c labd -x /usr/sbin/labd -- /etc/labd.conf
+	then echo OK; else echo FAIL; return 1; fi
+}
+
+# stop: sends SIGTERM to the daemon.
+stop() {
+	printf 'Stopping %s: ' "$DAEMON"
+	if start-stop-daemon -K -q -p "$PIDFILE"
+	then rm -f "$PIDFILE"; echo OK; else echo FAIL; return 1; fi
+}
+
+case "$1" in
+start|stop) "$1" ;;
+restart)    stop; sleep 1; start ;;
+reload)     start-stop-daemon -K -s HUP -q -p "$PIDFILE" ;;
+*)          echo "Usage: $0 {start|stop|restart|reload}"; exit 1 ;;
+esac

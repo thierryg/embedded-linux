@@ -1,0 +1,3 @@
+digraph g { rankdir=LR; nodesep=0.3; ranksep=0.7; node[fontname="DejaVu Sans",fontsize=10]; edge[fontname="DejaVu Sans",fontsize=9,arrowsize=0.6];
+ fl[shape=record,style=filled,fillcolor="#eef3fb",label="Boot loader\n(+ backup)|<e>Environment ×2\nslot, tries|<a>Slot A: kernel + root\nversion 1.4 (running)|<b>Slot B: kernel + root\nversion 1.5 (new)|<d>Data\n(never replaced)"];
+ u[shape=box,style="rounded,filled",fillcolor="#fff4e0",label="Update client"]; b[shape=box,style="rounded,filled",fillcolor="#fff4e0",label="U-Boot"]; u->fl:b[label="1. write"]; u->fl:e[label="2. switch"]; b->fl:e[label="3. read, count"]; b->fl:b[label="4. start",style=dashed]; }

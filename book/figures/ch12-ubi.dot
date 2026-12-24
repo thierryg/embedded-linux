@@ -1,0 +1,6 @@
+digraph g { rankdir=TB; nodesep=0.15; ranksep=0.45; node[fontname="DejaVu Sans",fontsize=10,shape=box,style=filled]; edge[arrowsize=0.6,color="#777777"];
+ v[shape=none,fillcolor="white",label="Volumes: logical erase blocks (LEB)"]; p[shape=none,fillcolor="white",label="Flash: physical erase blocks (PEB)"];
+ {rank=same; v; r0[label="rootfs 0",fillcolor="#dbe7fa"]; r1[label="rootfs 1",fillcolor="#dbe7fa"]; d0[label="data 0",fillcolor="#fff4e0"]; d1[label="data 1",fillcolor="#fff4e0"]; d2[label="data 2",fillcolor="#fff4e0"]; }
+ {rank=same; p; p0[label="PEB 0",fillcolor="#fff4e0"]; p1[label="PEB 1",fillcolor="#dbe7fa"]; p2[label="PEB 2\nbad",fillcolor="#f3b7b7"]; p3[label="PEB 3",fillcolor="#fff4e0"]; p4[label="PEB 4",fillcolor="#dbe7fa"]; p5[label="PEB 5\nfree",fillcolor="#f5f5f5"]; p6[label="PEB 6",fillcolor="#fff4e0"]; }
+ v->r0->r1->d0->d1->d2[style=invis]; p->p0->p1->p2->p3->p4->p5->p6[style=invis];
+ r0->p4; r1->p1; d0->p6; d1->p0; d2->p3; }

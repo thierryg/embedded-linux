@@ -1,0 +1,20 @@
+# login.exp - log in on a Buildroot system, check it, power off.
+# Usage: expect login.exp path/to/run.sh
+set timeout 180
+spawn [lindex $argv 0] quiet
+expect {
+    "login: " { }
+    "Kernel panic" { exit 1 }
+    timeout { puts "timeout"; exit 1 }
+}
+send "root\r"
+expect "# "
+send "labinfo; busybox | head -n 1; ps | grep \[l]abd; free -m; df -h /\r"
+expect "# "
+# the daemon, seen from the host through the forwarded port
+puts [exec curl -s --max-time 10 http://127.0.0.1:8080/]
+send "/etc/init.d/S80labd reload; sleep 1; /etc/init.d/S80labd stop; poweroff\r"
+expect {
+    -re "Power down|Power Off|System halted" { }
+    timeout { puts "timeout"; exit 1 }
+}
