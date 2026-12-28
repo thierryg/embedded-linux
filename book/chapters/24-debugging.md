@@ -2,6 +2,8 @@
 
 The target has no screen, little space, and is perhaps on a roof. The tools are cut in two: a small part on the target, and the heavy part, with the symbols and sources, on the host.
 
+For a complete example, in which each tool finds one error of a program, see [chapter 39](#ch-app-debugging).
+
 ## Start with the simplest {#sec-debug-simple}
 
 1. **The console**: `dmesg -w`, `loglevel=8`, `earlycon` if nothing appears.

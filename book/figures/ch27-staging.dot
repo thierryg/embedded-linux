@@ -1,0 +1,6 @@
+digraph g { rankdir=LR; nodesep=0.3; ranksep=0.6;
+ node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,fillcolor="#eef3fb"]; edge[fontname="DejaVu Sans",fontsize=10];
+ src[label="Sources of\nlibtrack",fillcolor="#f5f5f5"]; b[label="Cross-compilation\n--prefix=/usr"];
+ st[label="staging/usr\ninclude/track.h\nlib/libtrack.so -> .so.1\nlib/libtrack.so.1.2.0\nlib/pkgconfig/track.pc",fillcolor="#fff4e0"];
+ n[label="Next project\n(player, lister)"]; t[label="target/usr\nlib/libtrack.so.1\nlib/libtrack.so.1.2.0\nbin/player (stripped)",fillcolor="#e6f5e6"]; im[label="Image for\nthe board",fillcolor="#e6f5e6"];
+ src->b->st[label="DESTDIR=staging"]; b[group=a]; st->n[label="headers,\n.pc, .so"]; n->st[label="install"]; st->t[label="selection,\nstrip"]; t->im; }

@@ -3,6 +3,8 @@
 A connected device is attacked within minutes of its installation, by programs, without any malice towards you in particular. It is also in the hands of its user, or of a thief. Security is not an option added at the end: it
 decides the partitioning, the boot, and the production process.
 
+This chapter gives the essential measures. The part [Security in Depth](#ch-crypto) explains each of them: cryptography, hardware barriers, secure boot, keys, confinement, and maintenance.
+
 ## The basics {#sec-security-basics}
 
 - **No common password.** Each device has its own, or none until the user has chosen one. Several countries forbid default passwords by law.

@@ -9,6 +9,8 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
     qemu-system-arm qemu-system-x86 qemu-user qemu-utils ipxe-qemu ovmf device-tree-compiler u-boot-tools \
     curl ca-certificates git wget unzip xz-utils bzip2 perl gdb-multiarch \
     squashfs-tools erofs-utils mtd-utils e2fsprogs dosfstools mtools genimage gdisk fdisk \
-    nfs-ganesha nfs-ganesha-vfs musl-dev musl-tools debian-archive-keyring debootstrap expect socat procps ccache
+    nfs-ganesha nfs-ganesha-vfs musl-dev musl-tools debian-archive-keyring debootstrap expect socat procps ccache \
+    openssl cryptsetup-bin softhsm2 opensc pkcs11-provider rauc jq systemd libseccomp-dev libcap2-bin \
+    meson ninja-build cmake pkgconf strace ltrace gdb valgrind
 ENV LAB_WORK=/work
 WORKDIR /book/labs

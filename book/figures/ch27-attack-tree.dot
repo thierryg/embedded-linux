@@ -1,0 +1,8 @@
+digraph g { rankdir=TB; nodesep=0.2; ranksep=0.4;
+ node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,fillcolor="#eef3fb"]; edge[dir=back,arrowsize=0.7];
+ r[label="Execute a modified firmware",fillcolor="#fbe3e3"];
+ a[label="Sign it with the\nmanufacturer's key"]; b[label="Bypass the\nverification"]; c[label="Exploit the\ngenuine firmware"];
+ r->a; r->b; r->c;
+ a1[label="Steal the key on\nthe build server",fillcolor="#fff4e0"]; a2[label="Bribe an\nemployee",fillcolor="#fff4e0"]; a->a1; a->a2;
+ b1[label="Device not closed:\nfuses forgotten",fillcolor="#fff4e0"]; b2[label="Prompt of U-Boot\non the UART",fillcolor="#fff4e0"]; b3[label="Fault injection",fillcolor="#fff4e0"]; b->b1; b->b2; b->b3;
+ c1[label="Known vulnerability\nin a service",fillcolor="#fff4e0"]; c2[label="Return to an old\nsigned version",fillcolor="#fff4e0"]; c->c1; c->c2; }

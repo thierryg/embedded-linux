@@ -20,3 +20,5 @@ modules.order
 /cache/*
 !/cache/README.md
 !/cache/SHA256SUMS
+# source documents, integrated into the book: not distributed here
+/book/other/

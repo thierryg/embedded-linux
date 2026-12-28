@@ -1,0 +1,7 @@
+digraph g { rankdir=LR; nodesep=0.18; ranksep=0.35;
+ node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,fillcolor="#eef3fb"]; edge[arrowsize=0.7];
+ a0[label="AM335x\nROM",fillcolor="#fbe3e3"]; a1[label="MLO\nU-Boot SPL"]; a2[label="u-boot.img"]; a3[label="Linux",fillcolor="#e6f5e6"]; a0->a1->a2->a3;
+ b0[label="i.MX6\nROM + DCD",fillcolor="#fbe3e3"]; b1[label="SPL"]; b2[label="u-boot.img"]; b3[label="Linux",fillcolor="#e6f5e6"]; b0->b1->b2->b3;
+ c0[label="STM32MP1\nROM",fillcolor="#fbe3e3"]; c1[label="fsbl1 / fsbl2\nTF-A BL2"]; c2[label="fip: SP_MIN\nor OP-TEE",fillcolor="#fff4e0"]; c3[label="fip: U-Boot"]; c4[label="Linux",fillcolor="#e6f5e6"]; c0->c1->c2->c3->c4;
+ d0[label="i.MX93\nROM + ELE",fillcolor="#fbe3e3"]; d1[label="flash.bin:\nSPL, DDR firmware"]; d2[label="BL31\n(OP-TEE)",fillcolor="#fff4e0"]; d3[label="U-Boot"]; d4[label="Linux",fillcolor="#e6f5e6"]; d0->d1->d2->d3->d4;
+ e0[label="AM62x\nROM (R5)",fillcolor="#fbe3e3"]; e1[label="tiboot3.bin\nR5 SPL, TIFS"]; e2[label="tispl.bin\nBL31 (OP-TEE)",fillcolor="#fff4e0"]; e3[label="tispl.bin\nA53 SPL"]; e4[label="u-boot.img"]; e5[label="Linux",fillcolor="#e6f5e6"]; e0->e1->e2->e3->e4->e5; }

@@ -1,9 +1,11 @@
 # Embedded Linux
 
 A practical reference on embedded Linux: a book ([embedded-linux.pdf](embedded-linux.pdf),
-Markdown sources in `book/`) and twenty-one labs. Every lab runs without a board, in QEMU.
+Markdown sources in `book/`) and twenty-three labs. Every lab runs without a board, in QEMU or on the PC.
 
-It translates, corrects, updates and extends French training documents, kept in `book/orig/`.
+It translates, corrects, updates and extends French training documents, kept in `book/orig/`, and
+integrates the courses *Embedded Linux system development* and *Embedded Linux security* of
+[Bootlin](https://bootlin.com/docs/) (December 2026), put by the reader in `book/other/` (not in git).
 
 | Component | Version |
 |---|---|
@@ -32,6 +34,7 @@ The labs also run in a container that leaves the machine unchanged: see [labs/RE
 | `book/chapters/*.md` | its sources |
 | `book/figures/*.dot` | diagrams (Graphviz); sequence diagrams are in the text |
 | `book/orig/` | the original documents |
+| `book/other/` | the courses of Bootlin, not in git: download them from <https://bootlin.com/docs/> |
 | `labs/` | the labs, with their documented sources |
 | `examples/` | configurations and QEMU command of the 2010 course, unchanged |
 | `cache/` | archives of the sources, to build without a network (not in git, see its README) |
@@ -276,43 +279,143 @@ The labs also run in a container that leaves the machine unchanged: see [labs/RE
   - Frequent questions
   - Doing it in practice
 
+### Real Boards
+
+- **35.** [The Firmware of ARM Boards: Privilege Levels, TF-A, and Boot Chains](book/chapters/27a-boot-chains.md)
+  - Privilege levels
+  - Why a firmware remains in memory
+  - TF-A and its stages
+  - Five complete chains
+  - Recovering a board that does not start
+  - Reading and writing storage from U-Boot
+- **36.** [Four Boards, From the SD Card to the Prompt](book/chapters/27b-boards.md)
+  - The boards
+  - The console
+  - Preparing the SD card
+  - Where to keep the environment
+  - The network
+  - The kernel and the root over NFS
+  - Fixing the U-Boot environment without U-Boot
+- **37.** [Driving the Hardware of a Board](book/chapters/27c-board-hardware.md)
+  - Taking an inventory
+  - Your own device tree
+  - A pin of the connector
+  - LEDs
+  - A USB device: modules in the kernel
+  - An I²C bus: status and pins
+  - A driver outside the kernel
+  - Leaving the network: the system on the card
+- **38.** [Integrating Libraries and Applications](book/chapters/27d-integration.md)
+  - Two directories: staging and target
+  - The prefix is not the destination
+  - The three names of a shared library
+  - Autotools
+  - CMake
+  - Meson
+  - pkg-config
+  - Everything together
+  - Giving the work to Buildroot
+  - With systemd
+  - Components to reuse
+  - Build systems and distributions
+- **39.** [Finding the Errors of an Application](book/chapters/27e-app-debugging.md)
+  - Which tool for which question
+  - First error: strace
+  - Second error: ltrace
+  - Third error: gdb and the core file
+  - The same error seen by valgrind
+  - Where does the time go?
+  - From an editor
+  - What the exercise teaches
+
+### Security in Depth
+
+- **40.** [Threats and Cryptography](book/chapters/27h-crypto.md)
+  - What does "secure" mean?
+  - Threat modeling
+  - Hash functions
+  - Symmetric encryption
+  - Asymmetric cryptography
+  - Certificates and PKI
+  - TLS
+- **41.** [Hardware Barriers: MMU, TrustZone, and OP-TEE](book/chapters/27i-barriers.md)
+  - The memory management unit
+  - The devices also access memory
+  - TrustZone
+  - OP-TEE
+  - Looking at the levels
+- **42.** [Secure Boot, From the Fuses to the Files](book/chapters/27j-secure-boot.md)
+  - What it protects, and what it does not
+  - The first link: ROM and fuses
+  - The second link: U-Boot and the FIT image
+  - The third link: the root file system
+  - Encryption
+  - Testing the refusals
+- **43.** [Keys, Secure Elements, and Measured Boot](book/chapters/27k-keys.md)
+  - The life of a key
+  - HSM and PKCS#11
+  - In the device
+  - The keys in the kernel
+  - The TPM
+  - Measured boot
+  - IMA and EVM
+- **44.** [Containing a Compromised Service](book/chapters/27l-confinement.md)
+  - Discretionary and mandatory control
+  - Capabilities
+  - Namespaces
+  - Control groups
+  - seccomp
+  - Linux security modules
+  - With systemd: everything in one file
+- **45.** [Vulnerabilities, Regulation, and Updates in the Field](book/chapters/27m-maintenance.md)
+  - The vocabulary
+  - The regulation
+  - The software bill of materials
+  - Choosing versions that can be maintained
+  - A/B updates, in detail
+  - Before delivery
+
 ### The Labs
 
-- **35.** [How to Use the Labs](book/chapters/28-labs.md)
+- **46.** [How to Use the Labs](book/chapters/28-labs.md)
   - The plan
   - Preparation
-- **36.** [Labs 01 to 06: Programming](book/chapters/29-labs-programming.md)
+- **47.** [Labs 01 to 06: Programming](book/chapters/29-labs-programming.md)
   - Lab 01: Processes
   - Lab 02: Threads
   - Lab 03: Signals
   - Lab 04: Pipes
   - Lab 05: System V IPC
   - Lab 06: A Kernel Module
-- **37.** [Labs 07 to 09: Toolchain, Kernel, Root File System](book/chapters/30-labs-system.md)
+- **48.** [Labs 07 to 09: Toolchain, Kernel, Root File System](book/chapters/30-labs-system.md)
   - Lab 07: Toolchains and C Libraries Compared
   - Lab 08: A Minimal Kernel
   - Lab 09: A BusyBox Root File System
-- **38.** [Labs 10 to 12: U-Boot, Buildroot, Network](book/chapters/31-labs-boot.md)
+- **49.** [Labs 10 to 12: U-Boot, Buildroot, Network](book/chapters/31-labs-boot.md)
   - Lab 10: U-Boot and Signed Images
   - Lab 11: Buildroot with Your Own Packages
   - Lab 12: Network Boot
-- **39.** [Labs 13 to 15: Flash, Device Tree, Buses](book/chapters/32-labs-hardware.md)
+- **50.** [Labs 13 to 15: Flash, Device Tree, Buses](book/chapters/32-labs-hardware.md)
   - Lab 13: Raw Flash, UBI, and Overlay
   - Lab 14: The Device Tree
   - Lab 15: GPIO, I2C, and SPI
-- **40.** [Labs 00 and 16 to 20: Complete Systems](book/chapters/33-labs-systems.md)
+- **51.** [Labs 00 and 16 to 20: Complete Systems](book/chapters/33-labs-systems.md)
   - Lab 00: The 2010 System with Current Versions
   - Lab 16: A Debian Root File System
   - Lab 17: Latency with PREEMPT_RT
   - Lab 18: The Complete Chain
   - Lab 19: The U-Boot Environment, from the Factory to Linux
   - Lab 20: MBR, GPT, UEFI, and U-Boot on a PC
+- **52.** [Labs 21 and 22: Security and Integration](book/chapters/34-labs-security.md)
+  - Lab 21: Keys, Signatures, and Confinement
+  - Lab 22: Integration and Bug Hunt
 
 ### Appendices
 
 - **A.** [Command Cards](book/chapters/90-appendices.md)
 - **B.** [Kernel Parameters](book/chapters/90-appendices.md)
 - **C.** [From the Original Slides to This Book](book/chapters/90-appendices.md)
+- **D.** [The Courses of Bootlin in This Book](book/chapters/90-appendices.md)
 - [Glossary](book/chapters/95-glossary.md)
 - Bibliography and index (in the PDF)
 
@@ -324,4 +427,7 @@ The labs also run in a container that leaves the machine unchanged: see [labs/RE
 
 - the kernel modules of labs 06 and 14 declare the GPL version 2, as the kernel requires;
 - `cache/` contains archives of Linux, BusyBox, Buildroot, uClibc-ng and others under their own licenses;
+- the chapters of the parts *Real Boards* and *Security in Depth* (`book/chapters/27a-*` to `27m-*`)
+  and appendix D are adapted from the courses of Bootlin, © 2004-2026 Bootlin, and keep their license,
+  [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/);
 - `book/orig/` belongs to the authors of the original documents, which carry no license notice.

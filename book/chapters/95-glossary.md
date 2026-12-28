@@ -12,6 +12,12 @@ A/B update
 ABI
 :   *Application binary interface*: how compiled code passes arguments, calls the system, and lays out data.
 
+AEAD
+:   *Authenticated encryption with associated data*: encryption that also detects any change, such as AES-GCM.
+
+AHAB
+:   *Advanced High Assurance Boot*: secure boot of the i.MX8 and i.MX9 processors.
+
 Applet
 :   One of the commands contained in the BusyBox program.
 
@@ -45,6 +51,12 @@ BusyBox
 Canadian cross
 :   Build of a compiler on machine A, which runs on B and produces code for C.
 
+Capability
+:   One of the 41 privileges into which Linux divides the power of root.
+
+Cgroup
+:   *Control group*: set of processes whose resources are counted and limited together.
+
 Character device
 :   Device accessed as a stream of bytes, such as a serial port.
 
@@ -62,6 +74,9 @@ CVE
 
 Defconfig
 :   Reduced configuration containing only the values that differ from the defaults.
+
+DESTDIR
+:   Directory added in front of the installation paths, at the time of the copy only.
 
 Device tree
 :   Description of the hardware, as data, given to the kernel by the boot loader.
@@ -108,8 +123,14 @@ Erase block
 ESP
 :   *EFI system partition*: FAT partition where UEFI finds its programs.
 
+Exception level
+:   Privilege level of an ARMv8 processor, from EL0 (applications) to EL3 (secure monitor).
+
 Falcon mode
 :   Boot in which the *SPL* starts Linux without the complete *U-Boot*.
+
+FIP
+:   *Firmware Image Package*: file that contains the stages loaded by *TF-A*.
 
 FIT
 :   *Flattened image tree*: file grouping kernel, device tree, and initramfs, with hashes and signatures.
@@ -132,11 +153,17 @@ GPT
 Host
 :   Machine on which one works; also, for autotools, the machine on which the program will run.
 
+HSM
+:   *Hardware security module*: device that creates and uses keys without ever giving them.
+
 I2C
 :   Two-wire bus with addresses.
 
 IIO
 :   *Industrial I/O*: kernel subsystem for converters and sensors.
+
+IMA
+:   *Integrity Measurement Architecture*: measurement and verification of files by the kernel.
 
 Init
 :   First process, PID 1.
@@ -162,6 +189,9 @@ Latency
 Layer
 :   In *Yocto*, a set of recipes with a common purpose.
 
+LSM
+:   *Linux Security Module*: interface used by SELinux, AppArmor, Smack, and Landlock.
+
 LTS
 :   *Long-term support*: version maintained for several years.
 
@@ -174,6 +204,9 @@ mdev
 MMU
 :   *Memory management unit*: translates virtual addresses and protects processes.
 
+MODALIAS
+:   String with which the kernel describes a device, used to find its module.
+
 Module
 :   Kernel code that can be loaded and removed while the system runs.
 
@@ -182,6 +215,9 @@ MTD
 
 musl
 :   Small, modern C library under the MIT license.
+
+Namespace
+:   Private view of a global resource (mounts, processes, network) given to a group of processes.
 
 NAND, NOR
 :   Two types of flash memory.
@@ -195,14 +231,23 @@ OpenSBI
 Overlay
 :   (1) File system that superimposes a writable layer on a read-only one. (2) Fragment added to a *device tree*.
 
+PCR
+:   Register of a *TPM* that can only be extended, never written.
+
 Pinmux
 :   Selection of the function of each pin of a *SoC*.
+
+PKCS#11
+:   Standard C interface to the objects of an *HSM*, a token, or OP-TEE.
 
 PMIC
 :   Power management integrated circuit.
 
 PREEMPT_RT
 :   Kernel option that makes nearly all the kernel preemptible.
+
+PSCI
+:   *Power State Coordination Interface*: calls by which the kernel asks the firmware to start or stop cores.
 
 PTXdist
 :   Build system by Pengutronix, with separate configurations for user space and hardware.
@@ -222,6 +267,9 @@ RTOS
 SBOM
 :   *Software bill of materials*: list of the components of a product.
 
+seccomp
+:   Kernel mechanism that restricts the system calls of a process.
+
 Secure boot
 :   Boot in which each stage checks the signature of the next.
 
@@ -230,6 +278,9 @@ Secure Boot
 
 SoC
 :   *System on chip*: processor, controllers, and peripherals in one circuit.
+
+SONAME
+:   Name written in a shared library, by which programs look for it at execution.
 
 SPI
 :   Serial bus with a clock and one selection line for each device.
@@ -258,8 +309,14 @@ TFTP
 Toolchain
 :   Compiler, binutils, C library, and headers for a target.
 
+TPM
+:   *Trusted Platform Module*: standardized component that keeps keys and measurements.
+
 Triplet
 :   Name of a target, such as `aarch64-linux-gnu`.
+
+TrustZone
+:   Division of an Arm processor into a normal world and a secure world.
 
 U-Boot
 :   The most widely used boot loader on embedded boards.
@@ -278,6 +335,9 @@ UEFI
 
 UKI
 :   *Unified kernel image*: kernel, command line, and initramfs in one signed EFI program.
+
+VEX
+:   *Vulnerability Exploitability eXchange*: statement that says whether a product is affected by a vulnerability.
 
 Watchdog
 :   Counter that restarts the board if the software does not reload it.

@@ -1,12 +1,12 @@
 # Labs
 
-Twenty-one labs; each directory has a `README.md` and a `Makefile`. Everything runs in QEMU.
+Twenty-three labs; each directory has a `README.md` and a `Makefile`. Everything runs in QEMU, or on the PC (21, 22).
 
 ```sh
 make deps                      # packages (Debian, Ubuntu, Mint, Fedora, Red Hat, Gentoo)
 make env                       # or: the container described by Dockerfile
 make board                     # kernel, root file system, U-Boot
-make check-user check-board    # test
+make check-user check-host check-board    # test
 ```
 
 | Lab | Subject |
@@ -32,6 +32,8 @@ make check-user check-board    # test
 | [18-full-chain](18-full-chain/) | The complete chain in QEMU: U-Boot, Linux, uClibc-ng, BusyBox and an application, with a boot menu and a rescue system. |
 | [19-uboot-env](19-uboot-env/) | The U-Boot environment in flash, read and changed from Linux; one-time start, automatic return after a failed update. |
 | [20-x86-uefi](20-x86-uefi/) | An x86-64 PC started by our own MBR, by UEFI, by UEFI then U-Boot, and by U-Boot as firmware. |
+| [21-security](21-security/) | Certificates, TLS 1.3, signed images and updates, dm-verity, PKCS#11, capabilities, seccomp; each protection is attacked. |
+| [22-integration](22-integration/) | One library and two programs cross-compiled with Meson, Make and CMake; then a bug hunt with strace, ltrace, gdb and valgrind. |
 
 - `env.sh`: versions, directories (`LAB_WORK`, default `~/embedded-lab`), common functions
 - `sha256sums`: checksums of the archives

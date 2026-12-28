@@ -1,0 +1,52 @@
+# pki.cnf - OpenSSL configuration of the lab: one root authority, two profiles.
+# Used by pki.sh; the names of the certificates come from the command line.
+[ca]
+default_ca = lab_ca
+
+[lab_ca]
+dir              = .
+database         = $dir/index.txt
+new_certs_dir    = $dir/newcerts
+certificate      = $dir/ca.crt
+private_key      = $dir/ca.key
+serial           = $dir/serial
+default_md       = sha256
+default_days     = 365
+policy           = lab_policy
+copy_extensions  = none                  # never trust the extensions of a request
+unique_subject   = no
+
+[lab_policy]
+organizationName = match                 # must be the one of the authority
+commonName       = supplied
+
+[req]
+distinguished_name = req_dn
+prompt             = no
+
+[req_dn]
+O = Embedded Linux labs
+
+[v3_ca]
+basicConstraints       = critical, CA:true, pathlen:0
+keyUsage               = critical, keyCertSign, cRLSign
+subjectKeyIdentifier   = hash
+
+[server]
+basicConstraints       = critical, CA:false
+keyUsage               = critical, digitalSignature
+extendedKeyUsage       = serverAuth
+subjectAltName         = DNS:device.lab
+authorityKeyIdentifier = keyid
+
+[client]
+basicConstraints       = critical, CA:false
+keyUsage               = critical, digitalSignature
+extendedKeyUsage       = clientAuth
+authorityKeyIdentifier = keyid
+
+[codesign]
+basicConstraints       = critical, CA:false
+keyUsage               = critical, digitalSignature
+extendedKeyUsage       = codeSigning
+authorityKeyIdentifier = keyid

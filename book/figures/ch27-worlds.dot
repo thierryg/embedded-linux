@@ -1,0 +1,5 @@
+digraph g { rankdir=TB; nodesep=0.35; ranksep=0.35; compound=true;
+ node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,fillcolor="#eef3fb",width=2.3]; edge[dir=both,arrowsize=0.7,fontname="DejaVu Sans",fontsize=10];
+ subgraph cluster_n { label="Normal world (NS = 1)"; fontname="DejaVu Sans"; fontsize=12; style=rounded; color="#888888"; app[label="EL0: applications, tee-supplicant"]; lin[label="EL1: Linux, driver optee"]; hyp[label="EL2: hypervisor (optional)"]; app->lin->hyp; }
+ subgraph cluster_s { label="Secure world (NS = 0)"; fontname="DejaVu Sans"; fontsize=12; style=rounded; color="#888888"; ta[label="S-EL0: trusted applications",fillcolor="#fff4e0"]; op[label="S-EL1: OP-TEE OS",fillcolor="#fff4e0"]; ta->op; }
+ mon[label="EL3: TF-A BL31, secure monitor",fillcolor="#fbe3e3",width=5]; hyp->mon[label="smc"]; op->mon; }

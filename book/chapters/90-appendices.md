@@ -165,3 +165,90 @@ Culture | *The Cathedral and the Bazaar* | [@raymond]; the slide attributed it t
 Free documents | *Advanced Linux Programming*; course of D. Revuz (in French) | [@alp2001]
 
 : Books recommended in 2010 {#tbl-reading-2010}
+
+# The Courses of Bootlin in This Book {#app-bootlin}
+
+This appendix and the parts *Real Boards* and *Security in Depth* are adapted from the training materials of Bootlin, © 2004–2026 Bootlin, [Creative Commons BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), sources at <https://github.com/bootlin/training-materials>. The changes are ours, and so are their errors.
+
+## Where the slides went {#sec-bootlin-map}
+
+Slides | Subject | Here
+---|---|---
+18–47 | Introduction, hardware, development environment | Chapters [1](#ch-introduction) to [3](#ch-environment)
+48–85 | Toolchains, C libraries, crosstool-NG | Chapters [4](#ch-toolchains), [5](#ch-libc)
+86–110 | ROM, BIOS, UEFI, ACPI, boot loaders | Chapters [6](#ch-boot) to [8](#ch-uefi), [36](#ch-boards)
+111–125 | Exception levels, TF-A, OP-TEE, OpenSBI, chains of five SoCs | [Chapter 35](#ch-boot-chains)
+126–166 | U-Boot, FIP, partition layouts | Chapters [9](#ch-uboot), [10](#ch-uboot-env), [35](#ch-boot-chains), [36](#ch-boards)
+167–217 | Kernel: sources, configuration, compilation, command line | [Chapter 12](#ch-kernel)
+218–245 | Root file system, NFS, initramfs | Chapters [14](#ch-rootfs), [18](#ch-network-boot), [36](#ch-boards)
+246–256 | BusyBox | [Chapter 15](#ch-busybox)
+257–294 | Access to hardware, `/dev`, `/sys`, modules | Chapters [27](#ch-userspace-io), [28](#ch-drivers), [37](#ch-board-hardware)
+295–343 | Device tree, pin multiplexing | Chapters [13](#ch-device-tree), [37](#ch-board-hardware)
+344–387 | Block and flash file systems | Chapters [16](#ch-storage), [17](#ch-filesystems)
+388–415 | Libraries, Makefile, autotools, CMake, Meson, pkg-config | [Chapter 38](#ch-integration)
+416–451 | Buildroot, Yocto, OpenWrt, distributions | Chapters [19](#ch-buildroot) to [22](#ch-binary-distributions), [38](#ch-integration)
+452–471 | Licenses | [Chapter 34](#ch-licenses)
+472–501 | systemd, graphics, multimedia, network, languages | Chapters [30](#ch-graphics), [38](#ch-integration)
+502–542 | Application development and debugging | Chapters [31](#ch-debugging), [39](#ch-app-debugging)
+543–552 | Resources | Bibliography
+
+: *Embedded Linux system development* [@bootlin-embedded] {#tbl-bootlin-embedded}
+
+Slides | Subject | Here
+---|---|---
+14–28 | Threat modeling | [Chapter 40](#ch-crypto)
+29–63 | Cryptography, TLS, PKI | [Chapter 40](#ch-crypto)
+64–92 | Privilege levels, MMU, TrustZone, TF-A, OP-TEE | Chapters [35](#ch-boot-chains), [41](#ch-barriers)
+93–149 | Secure boot: ROM, UEFI, Raspberry Pi, AHAB, FIT, dm-verity | [Chapter 42](#ch-secure-boot)
+150–166 | HSM, PKCS#11, keyring | [Chapter 43](#ch-keys)
+167–240 | Permissions, capabilities, namespaces, cgroups, seccomp, SELinux, AppArmor, systemd | [Chapter 44](#ch-confinement)
+241–258 | Measured boot, TPM, IMA, EVM | [Chapter 43](#ch-keys)
+259–293 | Vulnerabilities, CRA, SBOM, versions | [Chapter 45](#ch-maintenance)
+294–309 | A/B updates, SWUpdate, RAUC, hawkBit | [Chapter 45](#ch-maintenance)
+313–317 | Smack | [Chapter 44](#ch-confinement)
+
+: *Embedded Linux security* [@bootlin-security] {#tbl-bootlin-security}
+
+Laboratory guide | Here
+---|---
+Toolchain; U-Boot and TF-A; kernel; NFS (four boards) | [Chapter 36](#ch-boards); in QEMU, labs [07](#lab-07) to [12](#lab-12)
+Hardware access, device tree, nunchuk, block file systems | [Chapter 37](#ch-board-hardware)
+Third-party libraries, Buildroot, systemd | [Chapter 38](#ch-integration), [lab 22](#lab-22)
+Application development, remote debugging | [Chapter 39](#ch-app-debugging), [lab 22](#lab-22)
+Security: PKI, benchmark, seccomp, systemd, RAUC, PKCS#11, FIT | Chapters [40](#ch-crypto) to [45](#ch-maintenance), [lab 21](#lab-21)
+Security: AHAB, trusted application, SELinux, CVE analysis | Described in chapters [41](#ch-barriers) to [45](#ch-maintenance), not executed here
+
+: The laboratory guides {#tbl-bootlin-labs}
+
+The programs of labs 21 and 22 were written for this book; they do not contain code from the guides.
+
+## What was corrected or updated {#sec-bootlin-corrections}
+
+These courses are of excellent quality. A few points deserved a correction, or have changed:
+
+Point | In the documents | Here
+---|---|---
+Exception levels | "ARMv7 and v8 have four levels" | EL0–EL3 belong to ARMv8; ARMv7 has PL0–PL2 and a monitor mode
+TrustZone-M | ARMv7-M | ARMv8-M
+`mprotect()` on 1024 bytes | Presented as a protection of these bytes | The whole page is concerned (demonstrated in lab 21)
+NAND endurance | Up to 1,000,000 cycles for SLC | About 100,000
+`flash_eraseall` | Used | Replaced by `flash_erase`
+`-E nodiscard` | "Disables bad block discarding" | Skips the *discard* (TRIM) of the card
+Meson | `meson --cross-file …` | `meson setup --cross-file …`
+OpenSSL | 1.1.1; engine `pkcs11` | 3.x; `pkcs11-provider`; engines removed in 4.0
+RSA encryption of a message | Direct, PKCS#1 v1.5 padding by default | Hybrid, with OAEP
+Order of the operations | Encrypted, then signed | Signed, then encrypted: the signature concerns what the author wrote
+Signature of the FIT | `required = "image"` | `required = "conf"`: otherwise parts can be mixed (attack executed in lab 21)
+Certificates of the lab | No constraints or usages | Profiles with `basicConstraints` and `extendedKeyUsage`
+S/MIME, OpenPGP | Both presented with the PKI | OpenPGP uses a web of trust
+Renegotiation | Presented for TLS in general | Removed from TLS 1.3
+Integrity by a hash | Presented alone | Only against accidents; an attacker requires a MAC or a signature
+Ambient capabilities | Need `CAP_SETPCAP` | Do not need it: *permitted* and *inheritable* are sufficient
+EPSS | *Exploitation Predictability…* | *Exploit Prediction Scoring System*
+Name in CPE 2.3 | Example with a missing field | 11 fields after `cpe:2.3`
+RAUC script for U-Boot | `for … in "${BOOT_ORDER}"` | Without quotes: with the modern parser of U-Boot, a single turn otherwise
+BeaglePlay | U-Boot 2021.01 from TI and `k3-image-gen` | Mainline U-Boot, *binman*
+Command line of the kernel | `CONFIG_CMDLINE` as an override | Default value only; `CMDLINE_FORCE` overrides
+systemd and musl | Not supported | Experimental since version 259
+
+: Corrections and updates {#tbl-bootlin-corrections}

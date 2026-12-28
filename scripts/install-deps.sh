@@ -59,7 +59,9 @@ install_apt() {
         device-tree-compiler u-boot-tools curl ca-certificates git wget unzip
         xz-utils bzip2 perl gdb-multiarch squashfs-tools erofs-utils mtd-utils
         e2fsprogs dosfstools mtools genimage nfs-ganesha nfs-ganesha-vfs
-        musl-tools debootstrap ovmf gdisk fdisk bsdextrautils debian-archive-keyring expect procps"
+        musl-tools debootstrap ovmf gdisk fdisk bsdextrautils debian-archive-keyring expect procps
+        openssl cryptsetup-bin softhsm2 opensc rauc jq systemd libseccomp-dev libcap2-bin
+        meson ninja-build cmake pkgconf strace ltrace gdb valgrind"
     book="pandoc graphviz texlive-latex-base texlive-latex-recommended
         texlive-latex-extra texlive-luatex texlive-fonts-recommended
         texlive-fonts-extra lmodern tex-gyre fonts-texgyre fonts-dejavu poppler-utils make"
@@ -89,7 +91,8 @@ install_dnf() {
         squashfs-tools erofs-utils mtd-utils mtd-utils-ubi e2fsprogs dosfstools
         mtools genimage nfs-ganesha nfs-ganesha-vfs musl-gcc debootstrap
         edk2-ovmf gdisk util-linux
-        expect procps-ng"
+        expect procps-ng veritysetup softhsm opensc rauc jq systemd libseccomp-devel libcap
+        meson ninja-build cmake pkgconf-pkg-config strace ltrace valgrind"
     book="pandoc graphviz texlive-scheme-basic texlive-luatex texlive-luaotfload
         texlive-collection-latexrecommended texlive-collection-fontsrecommended
         texlive-tex-gyre texlive-tcolorbox texlive-framed texlive-float texlive-selnolig texlive-fvextra texlive-titlesec
@@ -131,7 +134,9 @@ install_portage() {
         sys-fs/squashfs-tools sys-fs/erofs-utils sys-fs/mtd-utils sys-fs/e2fsprogs
         sys-fs/dosfstools sys-fs/mtools sys-libs/musl dev-util/debootstrap
         sys-firmware/edk2-bin sys-apps/gptfdisk
-        dev-tcltk/expect sys-process/procps"
+        dev-tcltk/expect sys-process/procps sys-fs/cryptsetup dev-libs/softhsm dev-libs/opensc
+        app-misc/jq sys-libs/libseccomp sys-libs/libcap dev-build/meson dev-build/cmake
+        dev-util/pkgconf dev-debug/strace dev-debug/ltrace dev-debug/valgrind"
     book="app-text/pandoc-bin media-gfx/graphviz dev-texlive/texlive-luatex
         dev-texlive/texlive-latexrecommended dev-texlive/texlive-latexextra
         dev-texlive/texlive-fontsrecommended dev-texlive/texlive-fontsextra

@@ -1,6 +1,6 @@
 # How to Use the Labs {#ch-labs}
 
-The labs build, piece by piece, the system described in the previous parts. All run in QEMU. Their directories, in `labs/`, contain complete solutions: the sources are documented, and `make check` proves that they work. The best way to learn is
+The labs build, piece by piece, the system described in the previous parts. Labs 00 to 20 run in QEMU; the last two need only a PC. Their directories, in `labs/`, contain complete solutions: the sources are documented, and `make check` proves that they work. The best way to learn is
 nevertheless to read the statement, try alone, and compare.
 
 ## The plan {#sec-labs-plan}
@@ -30,6 +30,8 @@ Lab | Subject | Read first | Duration
 [18](#lab-18) | The complete chain: U-Boot, Linux, uClibc-ng, BusyBox | 9, 19 | 1 h 30
 [19](#lab-19) | The U-Boot environment, from the factory to Linux | 10, 11 | 2 h
 [20](#lab-20) | MBR, GPT, UEFI, and U-Boot on a PC | 8 | 2 h
+[21](#lab-21) | Keys, signatures, and confinement | 40 to 45 | 3 h
+[22](#lab-22) | Integration and bug hunt | 38, 39 | 2 h
 
 : The labs, the chapters to read before, and the time for a student {#tbl-labs}
 
@@ -54,7 +56,7 @@ Then build the base used by most labs, the kernel, the root file system, and U-B
 
 ```
 $ make -C labs board
-$ make -C labs check-user check-board
+$ make -C labs check-user check-host check-board
 ```
 
 - `labs/env.sh` contains the versions, the directories, and a few functions. Archives are checked against `labs/sha256sums`.

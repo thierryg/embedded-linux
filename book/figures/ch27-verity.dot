@@ -1,0 +1,6 @@
+digraph g { rankdir=TB; nodesep=0.15; ranksep=0.35;
+ node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,fillcolor="#eef3fb"]; edge[arrowsize=0.6];
+ s[label="Signature",fillcolor="#e6f5e6"]; r[label="Root hash = H(block R + salt)",fillcolor="#fbe3e3"]; t[label="Block R: up to 128 hashes",fillcolor="#fff4e0"];
+ h1[label="Block of hashes 1\nH(0) … H(127)",fillcolor="#fff4e0"]; h2[label="Block of hashes 2\nH(128) … H(255)",fillcolor="#fff4e0"]; h3[label="…",fillcolor="#fff4e0"];
+ d0[label="Data 0"]; d1[label="…"]; d2[label="Data 127"]; d3[label="Data 128"]; d4[label="…"]; d5[label="Data 255"];
+ s->r->t; t->h1; t->h2; t->h3; h1->d0; h1->d1; h1->d2; h2->d3; h2->d4; h2->d5; }
